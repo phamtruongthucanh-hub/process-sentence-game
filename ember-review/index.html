@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Final Review</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<style>
+/* VOICE: friendly study companion for a Grade 6 student working alone
+   IDEA: a lit workbook from Ember — four tabs, each a page of practice that checks itself
+   PICTURE: the big flashcard / question card at the top of each tab
+   COLOUR and TYPE: white page, deep ink, Ember lamp orange for answers, sky blue for checks; Be Vietnam Pro
+   LAYOUT: tab row, then one column up to 860px; cards and option buttons wrap on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0f1320);--card:light-dark(#fff,#1a2033);--ink:light-dark(#1f2a44,#eef1f8);--mute:light-dark(#5b6478,#a7afc2);--line:light-dark(#d9dee8,#2c3550);--or:light-dark(#c2410c,#fb923c);--orbg:light-dark(#fff1e6,#3a2312);--sk:light-dark(#0369a1,#7dd3fc);--skbg:light-dark(#e6f4fd,#10304a);--ok:light-dark(#15803d,#4ade80);--okbg:light-dark(#e8f7ee,#123222);--no:light-dark(#b91c1c,#f87171);--nobg:light-dark(#fdecec,#3a1616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:6px 16px;font-weight:600}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sk);outline-offset:2px}
+button:disabled{cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:22px max(4vw,16px) 8px;max-width:908px;margin:0 auto}
+.top h1{margin:0;font-size:clamp(26px,3.4vw,38px);line-height:1.08;text-wrap:balance}
+.top p{margin:6px 0 0;color:var(--mute)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px max(4vw,16px);max-width:908px;margin:0 auto}
+.tabs a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+main{max-width:908px;margin:0 auto;padding:8px max(4vw,16px) 48px}
+section.tab{display:none;flex-direction:column;gap:18px}section.tab.on{display:flex}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,26px)}
+h2{margin:0 0 4px;font-size:clamp(22px,2.6vw,28px);line-height:1.15}
+h3{margin:0 0 10px;font-size:19px}
+.lead{margin:0;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.score{font-weight:700;color:var(--sk)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.fb{margin:8px 0 0;font-size:15px}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.rule{background:var(--skbg);border-radius:14px;padding:14px 16px}
+.rule p{margin:4px 0}.ex{font-style:italic;color:var(--mute)}
+.main{background:var(--or);border-color:var(--or);color:#fff}
+</style>
+<header class="top">
+<h1>Ôn thi cuối kỳ ELA · The City of Ember</h1>
+<p>Tự ôn đủ 4 phần của đề: từ vựng, ngữ pháp, đọc hiểu và writing. Trang tự chấm, làm lại bao nhiêu lần cũng được.</p>
+</header>
+<nav class="tabs" aria-label="Phần ôn tập">
+<a href="#vocab">1 · Từ vựng</a><a href="#grammar">2 · Ngữ pháp</a><a href="#reading">3 · Đọc hiểu</a><a href="#writing">4 · Writing</a>
+</nav>
+<main>
+
+<style>
+.fc{min-height:300px;border-radius:20px;background:var(--orbg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px;width:100%;border:0}
+.fc .w{font-size:clamp(36px,6vw,60px);font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+.fc .p{font-size:15px;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:0 12px}
+.fc .m{font-size:clamp(20px,2.6vw,26px);font-weight:700;line-height:1.3;max-width:560px}
+.fc .vn{color:var(--or);font-weight:600;font-size:18px}
+.fc .e{color:var(--mute);font-style:italic;font-weight:400}
+.fc .tag{font-size:13px;font-weight:600;color:var(--or)}
+.q{font-size:clamp(20px,2.4vw,24px);font-weight:700;line-height:1.35;margin:6px 0 14px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opts .opt{text-align:left;font-weight:500}
+</style>
+<section class="tab" id="vocab">
+<div class="card">
+<h2>Từ vựng: 21 từ</h2>
+<p class="lead">14 từ của Unit 3 và 7 thuật ngữ đọc hiểu. Học bằng flashcard trước, rồi làm quiz.</p>
+<div class="row" style="margin-top:12px">
+<button class="pill" id="vm-fc" aria-pressed="true">Flashcards</button>
+<button class="pill" id="vm-qz" aria-pressed="false">Quiz 10 câu</button>
+</div>
+</div>
+<div class="card" id="fcbox">
+<div class="row" style="margin-bottom:12px">
+<button class="pill" data-fs="all" aria-pressed="true">Tất cả</button>
+<button class="pill" data-fs="v" aria-pressed="false">Vocab</button>
+<button class="pill" data-fs="r" aria-pressed="false">Reading terms</button>
+<span class="lead" id="fcn" style="margin-left:auto"></span>
+</div>
+<button class="fc" id="fc" aria-live="polite"></button>
+<div class="row" style="margin-top:12px">
+<button id="fcp">← Trước</button><button class="main" id="fcf" style="flex:1 1 120px;white-space:nowrap">Lật thẻ</button><button id="fcx">Sau →</button><button id="fcs">Trộn</button>
+</div>
+<p class="lead" style="margin-top:8px;font-size:14px">Bấm vào thẻ để lật. Thử tự nói nghĩa trước khi lật nhé.</p>
+</div>
+<div class="card" id="qzbox" hidden>
+<div class="row" style="justify-content:space-between"><span class="lead" id="qzn"></span><span class="score" id="qzs"></span></div>
+<div id="qz"></div>
+</div>
+</section>
+
+<section class="tab" id="grammar">
+<div class="card">
+<h2>Ngữ pháp: câu đơn và câu ghép</h2>
+<div class="rule" style="margin-top:12px">
+<p><b>Simple sentence (S)</b>: một ý hoàn chỉnh. Một người có thể làm 2 việc. <span class="ex">Mai packed her bag and locked the door.</span></p>
+<p><b>Compound sentence (C)</b>: hai ý hoàn chỉnh, mỗi vế có chủ ngữ + động từ riêng, nối bằng <b>dấu phẩy + từ nối</b>. <span class="ex">Mai packed her bag, and her brother locked the door.</span></p>
+<p><b>and</b> thêm ý · <b>but / yet</b> trái ngược · <b>or</b> lựa chọn / nếu không thì · <b>so</b> kết quả</p>
+<p>Mẹo: che từ nối đi. Nếu hai bên đều đứng một mình được thành câu thì đó là câu ghép.</p>
+</div>
+</div>
+<div class="card"><div class="row" style="justify-content:space-between"><h3>A · Simple hay Compound?</h3><span class="score" id="gas"></span></div><div id="ga"></div></div>
+<div class="card"><div class="row" style="justify-content:space-between"><h3>B · Chọn từ nối đúng</h3><span class="score" id="gbs"></span></div><div id="gb"></div></div>
+<button id="greset" style="align-self:flex-start">Làm lại phần ngữ pháp</button>
+</section>
+
+<style>
+.it{border-top:1px solid var(--line);padding:14px 0}.it:first-of-type{border-top:0}
+.it .d{font-weight:600;margin-bottom:8px}
+.it select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:6px 10px;font-size:16px;max-width:100%}
+.it select.ok{border-color:var(--ok);background:var(--okbg)}.it select.no{border-color:var(--no);background:var(--nobg)}
+.dev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:12px}
+.dev div{background:var(--skbg);border-radius:12px;padding:10px 14px;font-size:15px}
+</style>
+<section class="tab" id="reading">
+<div class="card">
+<h2>Đọc hiểu: biện pháp nghệ thuật và “This shows that…”</h2>
+<p class="lead">Không cần đọc cả bài. Hãy nối mỗi chi tiết trong truyện với biện pháp nghệ thuật của nó và điều chi tiết ấy cho thấy.</p>
+<div class="dev">
+<div><b>Theme</b>: bài học của câu chuyện</div>
+<div><b>Conflict</b>: vấn đề chính nhân vật phải đối mặt</div>
+<div><b>Characterization</b>: hành động / lời nói cho thấy tính cách</div>
+<div><b>Symbolism</b>: một vật tượng trưng cho ý lớn hơn</div>
+<div><b>Contrast</b>: so sánh hai thứ khác nhau</div>
+<div><b>Clue</b>: chi tiết nhỏ gợi ý điều sắp xảy ra hoặc ý nghĩa</div>
+</div>
+</div>
+<div class="card"><div class="row" style="justify-content:space-between"><h3>A · Chi tiết → biện pháp → This shows that…</h3><span class="score" id="ras"></span></div><div id="ra"></div>
+<div class="row"><button class="main" id="rac">Kiểm tra</button><button id="rar">Làm lại</button></div></div>
+<div class="card"><div class="row" style="justify-content:space-between"><h3>B · Manh mối gợi ý điều gì?</h3><span class="score" id="rbs"></span></div><div id="rb"></div>
+<div class="row"><button class="main" id="rbc">Kiểm tra</button><button id="rbr">Làm lại</button></div></div>
+</section>
+
+<style>
+.plan{display:grid;gap:10px;margin-top:12px}
+.plan div{border-left:0;background:var(--orbg);border-radius:12px;padding:10px 14px}
+.plan b{color:var(--or)}
+textarea{width:100%;min-height:88px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:10px 12px;font-size:16px;line-height:1.5;resize:vertical}
+.wc{font-weight:700}.wc.ok{color:var(--ok)}.wc.no{color:var(--no)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--sk)}
+</style>
+<section class="tab" id="writing">
+<div class="card">
+<h2>Writing: bài phân tích văn học 5 đoạn</h2>
+<p class="lead">Viết 100–150 từ về một chủ đề: Teamwork, Curiosity hoặc Courage. Bài có 5 đoạn và 30 điểm.</p>
+<div class="plan">
+<div><b>Đoạn 1 · Mở bài</b>: tên truyện + tác giả, nhân vật chính, nêu bài học. <span class="ex">The City of Ember by Jeanne DuPrau teaches us that…</span></div>
+<div><b>Đoạn 2 · Ví dụ 1</b>: một chi tiết trong truyện + giải thích. <span class="ex">First, … This shows that…</span></div>
+<div><b>Đoạn 3 · Ví dụ 2</b>: <span class="ex">Next, … This shows that…</span></div>
+<div><b>Đoạn 4 · Ví dụ 3</b>: <span class="ex">Finally, … This shows that…</span></div>
+<div><b>Đoạn 5 · Kết bài</b>: tóm lại bài học + vì sao nó quan trọng. <span class="ex">In conclusion, … This lesson matters because…</span></div>
+</div>
+</div>
+<div class="card"><div class="row" style="justify-content:space-between"><h3>A · Sắp xếp bài mẫu (chủ đề Teamwork)</h3><span class="score" id="was"></span></div>
+<p class="lead">Chọn số thứ tự đoạn (1–5) cho mỗi đoạn văn bị xáo trộn.</p><div id="wa"></div>
+<div class="row"><button class="main" id="wac">Kiểm tra</button><button id="war">Xáo lại</button></div></div>
+<div class="card">
+<h3>B · Tự viết bài của em</h3>
+<div class="row" role="group" aria-label="Chọn chủ đề">
+<button class="pill" data-th="0" aria-pressed="true">Teamwork</button><button class="pill" data-th="1" aria-pressed="false">Curiosity</button><button class="pill" data-th="2" aria-pressed="false">Courage</button>
+</div>
+<p class="lead" id="thq" style="margin:10px 0"></p>
+<div id="wb" style="display:grid;gap:12px"></div>
+<p style="margin:12px 0 0">Tổng số từ: <span class="wc" id="wct">0</span> / 100–150</p>
+<div class="chk" style="margin-top:10px">
+<label><input type="checkbox">Đoạn 1 có tên truyện, tác giả và bài học.</label>
+<label><input type="checkbox">Mỗi đoạn 2–4 có một ví dụ khác nhau từ truyện.</label>
+<label><input type="checkbox">Mỗi ví dụ có câu giải thích “This shows that…”.</label>
+<label><input type="checkbox">Đoạn 5 nhắc lại bài học và nói vì sao nó quan trọng.</label>
+<label><input type="checkbox">Đã kiểm tra chính tả, dấu câu, viết hoa tên riêng.</label>
+</div>
+<p class="lead" style="font-size:14px;margin-top:8px">Bài viết được lưu tạm trên trình duyệt này. Muốn chắc chắn, hãy chép vào vở ELA.</p>
+</div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* tabs */
+const tabs=["vocab","grammar","reading","writing"];
+const route=()=>{const h=location.hash.slice(1);const t=tabs.includes(h)?h:"vocab";
+  tabs.forEach(x=>$(x).classList.toggle("on",x===t));
+  document.querySelectorAll(".tabs a").forEach(a=>{if(a.hash==="#"+t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});};
+addEventListener("hashchange",route);route();
+
+/* vocab data: word, pos, meaning, vn, example, group, gap sentence */
+const W=[
+["blackout","n","a loss of electrical power","mất điện, cúp điện","During the blackout, every light in Ember went dark.","v","The storm knocked down the power lines and caused a ___ across the town."],
+["assignment","n","a task or job","nhiệm vụ, công việc được giao","On Assignment Day, Lina got the job of messenger.","v","Our science ___ is to build a model of a volcano."],
+["curiosity","n","a desire to learn more","sự tò mò","Doon's curiosity made him want to see the generator.","v","Out of ___, Minh opened the old box to see what was inside."],
+["generator","n","a machine that produces electricity","máy phát điện","The old generator gives the whole city its light.","v","When the power went out, the hotel turned on its ___."],
+["shortage","n","too little of something","sự thiếu hụt","Ember has a shortage of light bulbs and paint.","v","Because of the dry weather, there was a ___ of water in the village."],
+["explore","v","to look around a place to learn about it","khám phá, thám hiểm","Lina and Doon explore the dark tunnels under the city.","v","On our school trip, we will ___ the caves near the river."],
+["corrupt","adj","using power dishonestly","tham nhũng, gian lận","The corrupt Mayor hides supplies for himself.","v","The ___ officer took money to ignore the rules."],
+["determination","n","the will to keep trying","sự quyết tâm","With determination, Lina kept working on the torn note.","v","She failed twice, but her ___ helped her pass the third time."],
+["desperate","adj","needing help or a solution urgently","tuyệt vọng, cần gấp","The people were desperate for the lights to stay on.","v","After two days lost in the forest, the hikers were ___ for food."],
+["sacrifice","n","giving up something important","sự hy sinh","Leaving home and family was a big sacrifice.","v","Dad made a ___ by selling his motorbike to pay for my lessons."],
+["hope","n","the belief that things can get better","hy vọng","The sunrise gave Lina and Doon new hope.","v","Even after losing the first game, the team still had ___ of winning the cup."],
+["courage","n","acting bravely when you feel afraid","lòng can đảm","It took courage to climb into the unknown dark.","v","It took ___ for Nam to tell the truth about the broken window."],
+["discover","v","to find or learn something new","phát hiện, tìm ra","They discover a message left by the Builders.","v","Scientists hope to ___ a new kind of fish in the deep sea."],
+["responsibility","n","a duty you are expected to carry out","trách nhiệm","Keeping Poppy safe is Lina's responsibility.","v","Feeding the cat every morning is my ___."],
+["theme","n","the lesson or big message a story teaches","chủ đề, bài học của câu chuyện","A theme of the novel: teamwork solves big problems.","r","The ___ of the story is that honesty is always the best choice."],
+["conflict","n","the main problem a character must face","xung đột, vấn đề chính","The conflict is that Ember's generator is failing.","r","The main ___ in the story is that the city is running out of light."],
+["characterization","n","how a writer shows what a character is like","cách khắc họa nhân vật","The Mayor hiding food for himself shows he is greedy.","r","The writer uses ___ to show the hero is kind: she shares her food with strangers."],
+["symbolism","n","using an object to stand for a bigger idea","biểu tượng, phép tượng trưng","The sunrise is a symbol of hope for a better life.","r","The writer uses ___: the white dove stands for peace."],
+["contrast","n","showing how two things are different","sự tương phản, đối lập","Ember's electric lamps contrast with real sunlight.","r","The writer creates a ___ between the dark city and the bright sky."],
+["clue","n","a small detail that hints at a bigger meaning","manh mối, chi tiết gợi ý","The third candle shows they climbed for hours.","r","The muddy footprints were a ___ that someone had come inside."],
+["interpret","v","to explain what something means","diễn giải, giải thích ý nghĩa","What does this clue say about Ember's future?","r","Can you ___ what the author means by “the light inside us”?"]
+];
+
+/* flashcards */
+let fset="all",fl=[],fi=0,flip=false;
+const fload=()=>{fl=W.map((w,i)=>i).filter(i=>fset==="all"||W[i][5]===fset);fi=0;flip=false;fdraw()};
+function fdraw(){const [w,p,m,vn,ex,g]=W[fl[fi]];
+  $("fc").innerHTML=flip?`<span class="m">${esc(m)}</span><span class="vn">${esc(vn)}</span><span class="e">“${esc(ex)}”</span>`
+    :`<span class="tag">${g==="v"?"Vocab":"Reading term"}</span><span class="w">${esc(w)}</span><span class="p">${esc(p)}</span>`;
+  $("fc").setAttribute("aria-label",flip?"Mặt sau, bấm để lật":"Mặt trước, bấm để lật");
+  $("fcf").textContent=flip?"Xem từ":"Lật thẻ";$("fcn").textContent=`Thẻ ${fi+1}/${fl.length}`}
+$("fc").onclick=$("fcf").onclick=()=>{flip=!flip;fdraw()};
+$("fcx").onclick=()=>{fi=(fi+1)%fl.length;flip=false;fdraw()};
+$("fcp").onclick=()=>{fi=(fi-1+fl.length)%fl.length;flip=false;fdraw()};
+$("fcs").onclick=()=>{fl=shuffle(fl);fi=0;flip=false;fdraw()};
+document.querySelectorAll("[data-fs]").forEach(b=>b.onclick=()=>{fset=b.dataset.fs;document.querySelectorAll("[data-fs]").forEach(x=>x.setAttribute("aria-pressed",x===b));fload()});
+fload();
+
+/* vocab quiz */
+let qs=[],qi=0,qok=0,wrong=[];
+function mkQuiz(src){const idx=shuffle(src).slice(0,10);
+  return idx.map((i,k)=>{const t=k%3;const others=shuffle(W.map((w,j)=>j).filter(j=>j!==i)).slice(0,3);const ch=shuffle([i,...others]);
+    if(t===0)return{q:`Từ nào có nghĩa: “${W[i][2]}”?`,o:ch.map(j=>W[j][0]),a:W[i][0],i};
+    if(t===1)return{q:`“${W[i][0]}” (${W[i][1]}) nghĩa là gì?`,o:ch.map(j=>W[j][2]),a:W[i][2],i};
+    return{q:`Điền từ: ${W[i][6]}`,o:ch.map(j=>W[j][0]),a:W[i][0],i}})}
+function qStart(src){qs=mkQuiz(src);qi=0;qok=0;wrong=[];qDraw()}
+function qDraw(){
+  $("qzs").textContent=`Đúng ${qok}`;
+  if(qi>=qs.length){$("qzn").textContent="Hoàn thành";
+    $("qz").innerHTML=`<p class="q">Em đúng ${qok}/${qs.length} câu${qok===qs.length?". Tuyệt vời!":"."}</p>
+    ${wrong.length?`<p class="lead">Cần ôn lại: ${wrong.map(i=>`<b>${esc(W[i][0])}</b>`).join(", ")}</p>`:""}
+    <div class="row" style="margin-top:12px"><button class="main" id="qa">Làm 10 câu mới</button>${wrong.length?'<button id="qw">Ôn lại các từ sai</button>':""}</div>`;
+    $("qa").onclick=()=>qStart(W.map((w,i)=>i));if(wrong.length)$("qw").onclick=()=>{const w=wrong.slice();qs=mkQuiz(w).slice(0,w.length);qi=0;qok=0;wrong=[];qDraw()};return}
+  const c=qs[qi];$("qzn").textContent=`Câu ${qi+1}/${qs.length}`;
+  $("qz").innerHTML=`<p class="q">${esc(c.q)}</p><div class="opts">${c.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><p class="fb" id="qfb"></p>`;
+  $("qz").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const pick=c.o[+b.dataset.k],good=pick===c.a;if(good)qok++;else wrong.push(c.i);
+    $("qz").querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(c.o[+x.dataset.k]===c.a)x.classList.add("ok")});if(!good)b.classList.add("no");
+    const w=W[c.i];$("qfb").className="fb "+(good?"ok":"no");$("qfb").textContent=(good?"Đúng rồi! ":"Chưa đúng. ")+`${w[0]} = ${w[3]}.`;
+    $("qzs").textContent=`Đúng ${qok}`;
+    const n=document.createElement("button");n.className="main";n.style.marginTop="12px";n.textContent=qi+1<qs.length?"Câu tiếp →":"Xem kết quả";n.onclick=()=>{qi++;qDraw()};$("qz").appendChild(n);n.focus()})}
+const vmode=m=>{$("vm-fc").setAttribute("aria-pressed",m==="fc");$("vm-qz").setAttribute("aria-pressed",m==="qz");$("fcbox").hidden=m!=="fc";$("qzbox").hidden=m!=="qz";if(m==="qz"&&!qs.length)qStart(W.map((w,i)=>i))};
+$("vm-fc").onclick=()=>vmode("fc");$("vm-qz").onclick=()=>vmode("qz");
+
+/* grammar */
+const GA=[["Linh and her sister walked to school together.","S","Một chủ ngữ ghép (Linh and her sister) + một động từ → một ý."],
+["It started to rain, so we stayed inside.","C","Hai vế đều là câu: It started to rain / we stayed inside."],
+["The boys played football and then ate lunch.","S","Cùng một chủ ngữ làm 2 việc → vẫn là câu đơn."],
+["I wanted pizza, but my mom made noodles.","C","Hai chủ ngữ khác nhau (I / my mom), có dấu phẩy + but."],
+["Lina ran through the streets with an important message.","S","Chỉ có một chủ ngữ và một động từ."],
+["Doon fixed the pipe, and Lina delivered the note.","C","Doon fixed… / Lina delivered… đều đứng một mình được."],
+["You can study now, or you can study after dinner.","C","Hai vế hoàn chỉnh nối bằng or."],
+["The old lamps flickered and went dark.","S","Một chủ ngữ (the old lamps) với 2 động từ."],
+["The test was hard, yet everyone finished on time.","C","Hai vế hoàn chỉnh nối bằng yet (trái ngược)."],
+["My grandparents and my cousins visited us on Sunday.","S","Chủ ngữ ghép nhưng chỉ có một ý."]];
+const GB=[["I was very hungry, ___ I made a sandwich.",["so","yet","or"],"so","so: kết quả (đói → làm bánh)."],
+["The road was wet, ___ the bus still arrived on time.",["so","yet","or"],"yet","yet: trái ngược với điều ta nghĩ."],
+["Take an umbrella, ___ you will get wet.",["and","so","or"],"or","or: nếu không thì…"],
+["Mai likes maths, ___ her brother likes art.",["and","or","so"],"and","and: thêm một ý."],
+["The box was small, ___ it was very heavy.",["but","or","so"],"but","but: trái ngược (nhỏ nhưng nặng)."],
+["We missed the bus, ___ we walked to school.",["yet","so","or"],"so","so: kết quả."],
+["Doon wanted to fix the generator, ___ he did not know how.",["so","or","but"],"but","but: trái ngược."],
+["You can join the art club, ___ you can join the music club.",["or","so","yet"],"or","or: đưa ra lựa chọn."],
+["Lina ran very fast, ___ she reached the Gathering Hall first.",["or","but","so"],"so","so: kết quả."],
+["The tunnel was dark, ___ Lina kept walking.",["so","yet","or"],"yet","yet: dù tối vẫn đi tiếp."]];
+function grid(box,scoreEl,items,opts,ans,why,text){let n=0,done=0;
+  $(box).innerHTML=items.map((it,i)=>`<div class="it"><div class="d">${i+1}. ${esc(text(it))}</div><div class="row">${opts(it).map(o=>`<button class="opt" data-i="${i}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><p class="fb" id="${box}f${i}"></p></div>`).join("");
+  const sc=()=>$(scoreEl).textContent=`${n}/${items.length}`;sc();
+  $(box).querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,it=items[i],good=b.dataset.o===ans(it);
+    $(box).querySelectorAll(`.opt[data-i="${i}"]`).forEach(x=>{x.disabled=true;if(x.dataset.o===ans(it))x.classList.add("ok")});if(!good)b.classList.add("no");else n++;
+    const f=$(box+"f"+i);f.className="fb "+(good?"ok":"no");f.textContent=(good?"Đúng! ":"Chưa đúng. ")+why(it);sc()})}
+const gInit=()=>{grid("ga","gas",shuffle(GA),()=>["S","C"],it=>it[1],it=>it[2],it=>it[0]);grid("gb","gbs",shuffle(GB),it=>it[1],it=>it[2],it=>it[3],it=>it[0])};
+$("greset").onclick=gInit;gInit();
+
+/* reading */
+const DEV=["Theme","Conflict","Characterization","Symbolism","Contrast"];
+const SHOWS=["the Mayor is greedy and selfish.","teamwork helps people solve big problems.","there is hope for a new and better life.","life in Ember is small and limited.","the city is in danger and time is running out.","Doon is curious and determined.","Lina cares deeply about her family.","Ember's light is not as strong as the real sun."];
+const RA=[["The Mayor keeps hidden supplies in a secret room while others go without.","Characterization",0],
+["Lina and Doon work together to read the torn Instructions.","Theme",1],
+["The sun rises over the hills when Lina and Doon reach the surface.","Symbolism",2],
+["Ember's weak electric lamps are compared with the bright sunlight above ground.","Contrast",7],
+["The blackouts last longer each time, and the generator keeps breaking.","Conflict",4],
+["Doon goes down to the Pipeworks to look for a way to fix the generator.","Characterization",5],
+["Lina carries Poppy all the way out of Ember and will not leave her behind.","Characterization",6]];
+const RB=[["Poppy chewed parts of the Instructions.","Lina and Doon have to guess the missing words."],
+["The generator room is loud, and the machine shakes.","The machine is old and may stop soon."],
+["The shelves in the storerooms are half empty.","Ember is running out of supplies."],
+["The Builders left boats and candles ready.","The Builders planned for people to leave one day."],
+["Doon kneels down to touch the soft grass.","Doon is amazed by the new world."]];
+const sel=(cls,o,ph)=>`<select class="${cls}"><option value="">${ph}</option>${o.map(x=>`<option>${esc(x)}</option>`).join("")}</select>`;
+function raInit(){const it=shuffle(RA);$("ra").dataset.k=JSON.stringify(it.map(x=>RA.indexOf(x)));
+  $("ra").innerHTML=it.map((r,i)=>`<div class="it" data-i="${RA.indexOf(r)}"><div class="d">${i+1}. ${esc(r[0])}</div><div class="row">${sel("s1",DEV,"Biện pháp…")}<span>→ This shows that</span>${sel("s2",SHOWS,"chọn ý…")}</div><p class="fb"></p></div>`).join("");$("ras").textContent=""}
+$("rac").onclick=()=>{let n=0;$("ra").querySelectorAll(".it").forEach(d=>{const r=RA[+d.dataset.i],a=d.querySelector(".s1"),b=d.querySelector(".s2");
+  const g1=a.value===r[1],g2=b.value===SHOWS[r[2]];a.className="s1 "+(a.value?(g1?"ok":"no"):"");b.className="s2 "+(b.value?(g2?"ok":"no"):"");
+  if(g1)n++;if(g2)n++;const f=d.querySelector(".fb");f.className="fb "+(g1&&g2?"ok":"no");
+  f.textContent=!a.value||!b.value?"Hãy chọn đủ hai ô rồi kiểm tra lại.":(g1&&g2?"Đúng cả hai!":`Đáp án: ${r[1]} → This shows that ${SHOWS[r[2]]}`)});$("ras").textContent=`${n}/${RA.length*2}`};
+$("rar").onclick=raInit;raInit();
+function rbInit(){const m=shuffle(RB.map(r=>r[1]));
+  $("rb").innerHTML=shuffle(RB).map((r,i)=>`<div class="it" data-i="${RB.indexOf(r)}"><div class="d">${i+1}. ${esc(r[0])}</div><div class="row"><span>→ This suggests that</span>${sel("s1",m,"chọn ý…")}</div><p class="fb"></p></div>`).join("");$("rbs").textContent=""}
+$("rbc").onclick=()=>{let n=0;$("rb").querySelectorAll(".it").forEach(d=>{const r=RB[+d.dataset.i],a=d.querySelector(".s1"),g=a.value===r[1];
+  a.className="s1 "+(a.value?(g?"ok":"no"):"");if(g)n++;const f=d.querySelector(".fb");f.className="fb "+(g?"ok":"no");f.textContent=!a.value?"Hãy chọn một ý.":(g?"Đúng!":`Đáp án: ${r[1]}`)});$("rbs").textContent=`${n}/${RB.length}`};
+$("rbr").onclick=rbInit;rbInit();
+
+/* writing: order the model essay */
+const ESS=["The City of Ember by Jeanne DuPrau tells the story of Lina and Doon, who live in a dark underground city. The novel teaches us that teamwork helps people solve big problems.",
+"First, Lina finds the torn Instructions, but she cannot understand them alone. Doon helps her work out the missing words. This shows that two minds are better than one.",
+"Next, Lina knows the city streets well, and Doon knows the Pipeworks. They share their skills to find the hidden boats. This shows that each person has something useful to give.",
+"Finally, they take turns carrying Poppy on the long climb out of Ember. This shows that helping each other makes hard tasks possible.",
+"In conclusion, Lina and Doon escape because they work together. This lesson matters because we all face problems that are too big to solve alone."];
+function waInit(){$("wa").innerHTML=shuffle(ESS.map((t,i)=>i)).map(i=>`<div class="it" data-i="${i}"><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><select aria-label="Số thứ tự đoạn"><option value="">Đoạn…</option>${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join("")}</select><span>${esc(ESS[i])}</span></div><p class="fb"></p></div>`).join("");$("was").textContent=""}
+$("wac").onclick=()=>{let n=0;$("wa").querySelectorAll(".it").forEach(d=>{const i=+d.dataset.i,s=d.querySelector("select"),g=+s.value===i+1;s.className=s.value?(g?"ok":"no"):"";if(g)n++;
+  const f=d.querySelector(".fb");f.className="fb "+(g?"ok":"no");f.textContent=!s.value?"Hãy chọn số đoạn.":g?"Đúng!":`Đây là đoạn ${i+1}. ${["Mở bài nêu tên truyện, tác giả và bài học.","Từ “First” mở ví dụ 1.","Từ “Next” mở ví dụ 2.","Từ “Finally” mở ví dụ 3.","“In conclusion” là kết bài."][i]}`});
+  $("was").textContent=`${n}/5`};
+$("war").onclick=waInit;waInit();
+
+/* writing: own essay */
+const TH=[["Teamwork","What can Lina and Doon achieve by sharing their ideas and skills?","teamwork helps people solve big problems"],
+["Curiosity","How does asking questions help them make discoveries?","asking questions leads to important discoveries"],
+["Courage","What do their choices teach us about acting bravely when the outcome is uncertain?","being brave means acting even when we are afraid"]];
+const PS=[["Đoạn 1 · Mở bài","The City of Ember by Jeanne DuPrau tells the story of… The novel teaches us that {L}."],
+["Đoạn 2 · Ví dụ 1","First, … This shows that…"],["Đoạn 3 · Ví dụ 2","Next, … This shows that…"],
+["Đoạn 4 · Ví dụ 3","Finally, … This shows that…"],["Đoạn 5 · Kết bài","In conclusion, … This lesson matters because…"]];
+let th=0;const KEY="ember-essay-";
+const load=k=>{try{return localStorage.getItem(k)||""}catch(e){return""}};
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const count=()=>{const t=[...$("wb").querySelectorAll("textarea")].map(x=>x.value).join(" ").trim();const n=t?t.split(/\s+/).length:0;
+  const el=$("wct");el.textContent=n;el.className="wc "+(n===0?"":(n>=100&&n<=150?"ok":"no"))};
+function wbDraw(){$("thq").textContent=`${TH[th][0]}: ${TH[th][1]}`;
+  $("wb").innerHTML=PS.map((p,i)=>`<label><b>${p[0]}</b><br><span class="ex" style="font-size:14px">${esc(p[1].replace("{L}",TH[th][2]))}</span><textarea data-i="${i}" aria-label="${p[0]}"></textarea></label>`).join("");
+  $("wb").querySelectorAll("textarea").forEach(t=>{t.value=load(KEY+th+"-"+t.dataset.i);t.oninput=()=>{save(KEY+th+"-"+t.dataset.i,t.value);count()}});count()}
+document.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{th=+b.dataset.th;document.querySelectorAll("[data-th]").forEach(x=>x.setAttribute("aria-pressed",x===b));wbDraw()});
+wbDraw();
+}
+</script>
+</body>
+</html>
