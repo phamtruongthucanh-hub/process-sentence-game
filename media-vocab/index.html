@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn vocab Media và Advertising</title>
+<meta name="claude:search" content="Trang ôn từ vựng tiếng Anh nâng cao chủ đề media và advertising: báo in, internet và email, quảng cáo, tin tức. Người học lật flashcard, làm trắc nghiệm, điền từ, ghép cặp và tra danh sách từ có nghĩa tiếng Việt. Giao diện là một tấm billboard giữa thành phố màu vàng. English vocabulary quiz, flashcards, similar to Quizlet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Dela+Gothic+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffcf2b,#2b1746);--ink:light-dark(#231942,#fff1cf);--face:light-dark(#fff,#ffe48a);--far:light-dark(#fbb01f,#41235f);--near:light-dark(#ee5a3a,#5e2f73);--frame:light-dark(#231942,#120a22);--on:light-dark(#fff,#231942);--d:#231942;--blue:#1f3fd0;--red:#c81f3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,.big{font-family:"Dela Gothic One","Be Vietnam Pro",sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer;border:2px solid currentColor;background:none;border-radius:6px;padding:8px 16px;font-weight:600}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1000px;margin:0 auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{padding-top:24px}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,42px)}
+#prog{font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.row button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#modes{gap:4px 22px}
+#modes button{border:0;border-bottom:4px solid transparent;border-radius:0;padding:6px 0;font-weight:700}
+#modes button[aria-pressed=true]{background:none;color:var(--ink);border-color:var(--ink)}
+@media(max-width:560px){.row{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px}.row button{flex:none}}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--ink)}
+</style>
+<header class="wrap">
+  <div class="top"><h1>Media &amp; Advertising</h1><div id="prog" aria-live="polite"></div></div>
+  <div class="row" id="modes" role="group" aria-label="Cách ôn"></div>
+  <div class="row" id="units" role="group" aria-label="Chọn unit"></div>
+  <label class="chk"><input type="checkbox" id="only">Chỉ ôn từ chưa thuộc</label>
+</header>
+
+<style>
+main{flex:1;padding-top:34px;position:relative;z-index:1}
+.board{position:relative;background:var(--face);color:var(--d);border:10px solid var(--frame);min-height:380px;display:flex;flex-direction:column;padding:clamp(16px,3vw,32px)}
+.lamps{position:absolute;inset:-34px 8% auto;display:flex;justify-content:space-between;pointer-events:none}
+.lamps i{width:46px;height:14px;background:var(--frame);border-radius:14px 14px 3px 3px;position:relative}
+.lamps i::after{content:"";position:absolute;left:21px;top:12px;width:4px;height:14px;background:var(--frame)}
+.posts{display:flex;justify-content:space-around;height:80px;padding-inline:14%}
+.posts i{width:18px;background:var(--frame);height:150px}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:18px 0}
+.mid p{margin:0;max-width:62ch}
+.big{font-size:clamp(30px,6.5vw,58px);overflow-wrap:break-word;max-width:100%}
+.big.m{font-size:clamp(22px,3.6vw,32px)}
+.ex{font-size:18px}.note{font-size:15px;border-top:2px solid var(--d);padding-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pri{background:var(--d);color:#fff;border-color:var(--d)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.opts button{text-align:left;min-height:56px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}.acts button{flex:1 1 auto}}
+.ok{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important}
+.no{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+button:disabled{cursor:default}
+form{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:560px}
+form input{flex:1 1 220px;min-height:48px;border:2px solid var(--d);border-radius:6px;background:#fff;padding:8px 12px;font-size:18px}
+.say{font-weight:700;min-height:1.6em}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:16px 0}
+.pairs>div{display:grid;grid-auto-rows:1fr;gap:8px}
+.pairs button{padding:6px 10px;font-size:15px;line-height:1.35;text-align:left}
+.pairs button.sel{background:var(--d);color:#fff}
+.wrong{list-style:none;margin:0;padding:0;width:100%;max-width:620px;text-align:left}
+.wrong li{padding:8px 0;border-bottom:1px solid #23194255}
+</style>
+<main class="wrap" id="play">
+  <div class="board"><div class="lamps"><i></i><i></i><i></i></div><div id="stage" style="flex:1;display:flex;flex-direction:column"></div></div>
+  <div class="posts"><i></i><i></i></div>
+</main>
+
+<style>
+#list{flex:1;padding-block:18px 40px}
+#q{width:100%;min-height:48px;border:2px solid var(--ink);border-radius:6px;background:var(--face);color:var(--d);padding:8px 14px}
+#list h2{font-size:22px;margin:28px 0 4px}
+.w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) auto;gap:4px 18px;padding:12px 0;border-top:1px solid var(--ink)}
+.w b{font-size:18px}.w small{font-size:14px}.w p{margin:2px 0}
+.w button{padding:4px 10px;font-size:14px;align-self:start}
+.w button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){.w{grid-template-columns:minmax(0,1fr) auto}.w>div:nth-child(2){grid-column:1/-1;grid-row:2}}
+.city{display:block;width:100%;height:clamp(110px,16vw,190px);flex:none}
+</style>
+<section class="wrap" id="list" hidden>
+  <label for="q" style="font-weight:600">Tìm từ hoặc nghĩa</label>
+  <input id="q" type="search" autocomplete="off" placeholder="flyer, tờ rơi…">
+  <div id="rows"></div>
+</section>
+<svg class="city" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path fill="var(--far)" d="M0 180V70h70V40h60v50h50V20h80v70h60V55h90v45h50V30l35-20 35 20v60h70V60h80v40h60V25h70v60h60V50h90v45h60V15h70v70h60V60h50v120z"/>
+  <path fill="var(--near)" d="M0 180v-60h50V95h90v35h70V80h70v50h110v-25h80v35h120V90h90v45h100v-30h80v30h70V75h80v55h90v-30h100v80z"/>
+  <path fill="var(--bg)" d="M65 108h12v12H65zm25 0h12v12H90zm135-14h12v12h-12zm25 0h12v12h-12zm-25 24h12v12h-12zm365-14h12v12h-12zm28 0h12v12h-12zm26 0h12v12h-12zm276-15h12v12h-12zm28 0h12v12h-12zm-28 24h12v12h-12z"/>
+  <path fill="var(--frame)" d="M0 162h1200v18H0z"/>
+</svg>
+
+<script>
+{
+const U={47:'Báo in',48:'Internet và email',49:'Quảng cáo',50:'Tin tức'};
+// từ | loại | nghĩa | câu ví dụ (*chỗ trống*) | ghi chú
+const RAW={47:`
+obituary|n|cáo phó, bài viết về cuộc đời người vừa mất|The singer's *obituary* filled a whole page the day after he died.
+editorial|n|bài xã luận, nêu quan điểm của tổng biên tập|Today's *editorial* argues that the city needs more buses.|Còn gọi là leader.
+cover|v|đưa tin về|Three reporters were sent to *cover* the election.|Danh từ: coverage.
+classified ads|n|mục rao vặt, chia theo loại|I sold my old motorbike through the *classified ads*.|Nói gọn: classifieds.
+supplement|n|phụ trương, tạp chí kèm theo báo|The Sunday paper comes with a free travel *supplement*.
+feature|n|bài chuyên đề về một chủ đề|The magazine ran a long *feature* on street food in Hanoi.
+agony column|n|mục giải đáp chuyện tình cảm trên báo|Readers send their relationship problems to the *agony column*.
+agony aunt|n|người trả lời thư tâm sự của độc giả|The *agony aunt* told him to be honest with his girlfriend.|Agony aunt là người, agony column là chuyên mục.
+circulation|n|số bản phát hành của báo, tạp chí|The paper's *circulation* fell from 90,000 to 40,000 copies.
+journal|n|tạp chí học thuật; nhật ký|Her research appeared in a medical *journal*.|Hai nghĩa: academic journal và keep a journal (viết nhật ký).
+newsletter|n|bản tin định kỳ cho thành viên một nhóm|Our chess club emails a *newsletter* to members every month.
+pamphlet|n|cuốn sách mỏng bìa mềm, thường về chính trị|Activists handed out a *pamphlet* explaining their position on housing.
+press release|n|thông cáo báo chí|The company issued a *press release* about its new director.|Đi với động từ issue.
+leaflet|n|tờ thông tin, một tờ hoặc gấp lại|Read the *leaflet* inside the box before taking the tablets.|Leaflet để cung cấp thông tin; flyer để quảng bá sự kiện, khuyến mãi.
+brochure|n|tập giới thiệu dày như tạp chí mỏng, thường về du lịch hoặc công ty|We chose our hotel from a glossy holiday *brochure*.
+prospectus|n|tập giới thiệu trường học hoặc công ty|The university *prospectus* lists every course and its fees.|Số nhiều: prospectuses.
+flyer|n|tờ rơi quảng bá sự kiện hoặc khuyến mãi|A student gave me a *flyer* for Saturday's concert.
+booklet|n|cuốn sách nhỏ bìa mềm cung cấp thông tin|The museum sells a small *booklet* about its paintings.
+manual|n|sách hướng dẫn sử dụng chi tiết|Check the *manual* if the washing machine shows an error.
+spine|n|gáy sách|The title is printed in gold on the *spine* of the book.
+blurb|n|lời giới thiệu ngắn ở bìa sau sách|The *blurb* on the back made the novel sound exciting.
+subscription|n|việc đặt mua dài hạn|I took out a one-year *subscription* to a science magazine.|Take out / cancel a subscription.
+foreword|n|lời tựa, thường do người khác viết|A famous chef wrote the *foreword* to her cookbook.|Đừng nhầm với forward.
+issue|n|số báo, số tạp chí|There is an interview with her in the March *issue*.|Issue dùng cho báo, tạp chí; edition thường dùng cho sách.
+index|n|bảng tra cứu cuối sách|Look up the topic in the *index* at the back of the book.
+edition|n|lần xuất bản, ấn bản|The second *edition* of the textbook corrects several mistakes.
+quarterly|n|tạp chí ra ba tháng một lần|It is a *quarterly*, so only four issues come out each year.
+ghost writer|n|người viết thuê, đứng sau tên người khác|The actor's memoir was really written by a *ghost writer*.
+desktop publishing|n|chế bản bằng máy tính cá nhân|With *desktop publishing*, she designs the school magazine at home.
+facsimile|n|bản sao y hệt bản gốc|The library displays a *facsimile* because the original is too fragile.
+small print|n|phần điều khoản in chữ nhỏ|Always read the *small print* before you sign a contract.
+draw attention to|phr|thu hút sự chú ý vào|The report aims to *draw attention to* child poverty.
+packed with|phr|đầy ắp, chứa rất nhiều|The guide is *packed with* useful tips for new drivers.`,
+48:`
+instant messaging|n|nhắn tin trực tiếp khi cả hai đang online|Our team uses *instant messaging* because email is too slow.
+chat room|n|phòng trò chuyện trực tuyến|He joined a *chat room* to talk with other gamers.
+newsgroup|n|nhóm tin trực tuyến cho người cùng sở thích|She found the answer in a *newsgroup* for bird lovers.
+social networking site|n|trang mạng xã hội|Facebook is the best-known *social networking site* in my country.
+webinar|n|hội thảo trực tuyến|Two hundred teachers attended the *webinar* from home.|Web + seminar.
+e-commerce|n|thương mại điện tử|Thanks to *e-commerce*, small shops can sell all over the world.
+browse|v|lướt xem không có mục tiêu cụ thể|I often *browse* online shops without buying anything.
+surf the web|phr|lướt web|She likes to *surf the web* on her phone before bed.
+graphic images|n|hình ảnh đồ họa: tranh, biểu tượng, sơ đồ|Large *graphic images* make the page load slowly.
+attachment|n|tệp đính kèm|I forgot to add the *attachment*, so I had to send a second email.
+file-sharing|n|việc chia sẻ dữ liệu qua mạng|The office uses *file-sharing* so everyone can open the same data.
+ISP|n|nhà cung cấp dịch vụ internet|My *ISP* has raised its monthly charge again.|Viết đầy đủ: Internet Service Provider.
+contact details|n|thông tin liên lạc|Never give your *contact details* to strangers online.
+hack|v|xâm nhập trái phép|Someone managed to *hack* my account and change the password.
+download|v|tải xuống|You can *download* the app free of charge.
+upload|v|tải lên|It took an hour to *upload* the video to our website.
+spam|n|thư rác|My inbox is full of *spam* about miracle diets.|Danh từ không đếm được. Đồng nghĩa: junk mail.
+addictive|adj|gây nghiện|The game is so *addictive* that he played all night.|Game thì addictive; người thì addicted to.
+cookie|n|tệp nhỏ theo dõi hoạt động trên web|The site stores a *cookie* on your computer to remember your visit.
+offensive material|n|nội dung phản cảm, thù ghét hoặc bạo lực|The video was removed because it contained *offensive material*.
+parental control|n|công cụ để cha mẹ giới hạn trang con được xem|We switched on *parental control* before giving our son a tablet.
+bookmark|v|lưu trang vào danh sách yêu thích|I'll *bookmark* this dictionary so I can find it again.
+subscribe to|v|đăng ký theo dõi, trở thành thành viên|If you *subscribe to* the list, you'll get an email every day.
+filter out|v|lọc bỏ, chặn|This tool helps *filter out* unwanted messages.|Đồng nghĩa: screen out.
+server|n|máy chủ|All our emails are stored on a *server* in Singapore.
+down|adj|ngừng hoạt động (máy chủ, trang web)|The website was *down* for two hours, so nobody could order.|The server is down.
+anti-virus software|n|phần mềm diệt virus|Update your *anti-virus software* to protect your laptop.
+bounce|v|bị trả lại (email)|If you mistype the address, your email will *bounce*.
+post|v|đăng lên mạng|They *post* photos of their cat every single day.
+undelete|v|khôi phục thứ đã xóa nhầm|Is there a way to *undelete* a file I removed by mistake?
+install|v|cài đặt|You need to *install* the program before you can use it.|Trái nghĩa: uninstall.
+offline|adv|khi không kết nối mạng|Save the map so you can use it *offline* in the mountains.|Trái nghĩa: online.
+track|v|theo dõi|Some sites *track* every page you visit.
+e-signature|n|chữ ký điện tử|You can sign the contract with an *e-signature* instead of a pen.`,
+49:`
+innovative|adj|sáng tạo, đổi mới|The phone has an *innovative* folding screen.
+unsurpassed|adj|không gì vượt qua được|The quality of our coffee is *unsurpassed* anywhere in Asia.
+leave others standing|phr|vượt xa đối thủ|Our new engine is so fast it will *leave others standing*.|Hình ảnh: đối thủ như đứng yên tại chỗ.
+put others in the shade|phr|làm lu mờ những cái khác|Her performance was good enough to *put others in the shade*.|Cũng dùng leave … in the shade.
+rock-bottom|adj|(giá) cực thấp, chạm đáy|Everything must go at *rock-bottom* prices!
+slash|v|giảm mạnh (giá)|Shops *slash* prices at the end of the season.|Quảng cáo hay viết: Prices slashed!
+galore|adj|vô số, rất nhiều|There are bargains *galore* in our summer sale.|Luôn đứng sau danh từ: bargains galore.
+discount|n|sự giảm giá|Students get a 20% *discount* on all tickets.|A discount on something.
+pamper yourself|phr|nuông chiều bản thân, chăm sóc mình|After a hard week, *pamper yourself* with a day at our spa.
+indulge yourself|phr|tự cho phép hưởng thụ, dù có thể không tốt|Go on, *indulge yourself* with another slice of chocolate cake.|Pamper thiên về chăm sóc; indulge thường là thứ hơi có hại.
+sumptuous|adj|xa hoa (đồ ăn, nội thất)|We were served a *sumptuous* five-course dinner.|Hay đi với meal, feast, furnishings.
+opulent|adj|giàu sang, lộng lẫy (lối sống, không gian)|The star is famous for his *opulent* lifestyle.|Hay đi với lifestyle, surroundings.
+in the lap of luxury|phr|trong nhung lụa|They spent their honeymoon *in the lap of luxury*.
+ergonomically designed|phr|được thiết kế theo công thái học|This *ergonomically designed* chair supports your back all day.
+medically proven|phr|được y học chứng minh|The cream is *medically proven* to help dry skin.
+state-of-the-art|adj|tối tân, hiện đại nhất|The hospital has *state-of-the-art* equipment.
+boost|v|tăng cường, thúc đẩy|A short walk can *boost* your energy levels.
+stand out in the crowd|phr|nổi bật giữa đám đông|Wear this bright red coat to *stand out in the crowd*.
+turn heads|phr|khiến mọi người ngoái nhìn|That dress will *turn heads* at the party.|Heads luôn ở số nhiều.
+tantalisingly|adv|một cách đầy cám dỗ|The cake smelled *tantalisingly* good.|Anh-Mỹ viết tantalizingly.
+glossy|adj|bóng mượt (tóc)|Use this shampoo for smooth, *glossy* hair.
+radiant|adj|rạng rỡ, tươi sáng (da)|Our cream gives you soft, *radiant* skin.
+commercial|n|quảng cáo trên TV hoặc radio|The *commercial* was shown on TV during the football final.|Commercial cho TV, radio; advert cho cả báo in.
+billboard|n|bảng quảng cáo cỡ lớn ngoài trời|A giant *billboard* beside the motorway advertises the new car.
+trailer|n|đoạn giới thiệu phim, chương trình|The *trailer* was better than the film itself.
+sponsorship|n|sự tài trợ|The team lost its *sponsorship*, so its shirts carry no logo now.|Sports sponsorship.
+banner|n|băng rôn; biểu ngữ quảng cáo trên web|A long *banner* across the street announced the festival.
+sky-writing|n|viết chữ trên trời bằng khói máy bay|He proposed by *sky-writing*, using a plane and white smoke.
+sandwich board|n|bảng quảng cáo đeo trước và sau người|A man wearing a *sandwich board* walked up and down the high street.
+carrier bag|n|túi xách mua hàng, thường in logo|The shop's name is printed on every *carrier bag*.
+logo|n|biểu trưng của thương hiệu|The company's *logo* is a small blue bird.
+pop-up|n|quảng cáo tự bật lên trên màn hình|A *pop-up* covered the article just as I started reading.
+plug|v|quảng bá (sách, phim) khi lên báo đài|She went on a talk show to *plug* her latest novel.|Plug thân mật hơn advertise.
+colossal|adj|khổng lồ|Don't miss our *colossal* discounts this weekend.
+fit for a king|phr|sang trọng như dành cho vua|The hotel serves a breakfast *fit for a king*.
+outshine|v|tỏa sáng hơn, vượt trội hơn|Our diamonds *outshine* all the rest.`,
+50:`
+print journalism|n|báo chí in|He left *print journalism* when his newspaper closed.
+broadcast journalism|n|báo chí phát thanh, truyền hình|She studied *broadcast journalism* and now reads the news on TV.
+citizen journalism|n|báo chí công dân, người dân tự đưa tin|Videos filmed by passers-by are an example of *citizen journalism*.
+pressure group|n|nhóm gây sức ép, vận động về một vấn đề|An environmental *pressure group* is fighting the new airport.
+air your views|phr|bày tỏ quan điểm công khai|The meeting gives you a chance to *air your views*.
+press conference|n|họp báo|The coach answered journalists' questions at a *press conference*.|Press release là văn bản; press conference là buổi gặp.
+issue a statement|phr|ra tuyên bố chính thức|The airline will *issue a statement* about the accident tonight.
+seek publicity|phr|muốn được công chúng biết đến|Some celebrities *seek publicity*, while others avoid cameras.
+soundbite|n|câu nói ngắn, dễ nhớ để báo đài trích lại|"Jobs first" was the perfect *soundbite* for the evening news.
+hunt for|v|săn tìm|Reporters *hunt for* stories all day long.
+tap sources|phr|khai thác nguồn tin|Good journalists *tap sources* inside the government.
+monitor|v|theo dõi thường xuyên|Editors *monitor* news agencies around the clock.
+news agency|n|hãng thông tấn|Reuters is an international *news agency*.
+airtime|n|thời lượng phát sóng|The story got only thirty seconds of *airtime* on the radio.
+column inches|n|diện tích bài trên báo|The royal wedding filled more *column inches* than the election.|Airtime cho radio, TV; column inches cho báo.
+coverage|n|mức độ đưa tin, sự chú ý của truyền thông|The festival received wide media *coverage*.|Danh từ không đếm được.
+paparazzi|n|thợ săn ảnh người nổi tiếng|The *paparazzi* waited outside the actor's house all night.|Là số nhiều: The paparazzi are …
+rag|n|tờ báo kém chất lượng (thân mật)|Why do you read that *rag*? Half of it is made up.
+gutter press|n|báo lá cải chuyên tình dục, tội ác|The *gutter press* cares more about scandal than about facts.|Mang nghĩa chê bai.
+copy|n|bài viết của nhà báo để in|The reporter sent in her *copy* an hour late.|Nghĩa này không đếm được.
+deadline|n|hạn chót|We worked all night to meet the *deadline*.|Meet / miss a deadline; a tight deadline.
+go to press|phr|(báo) lên khuôn, bắt đầu in|No changes are possible after we *go to press* at midnight.
+back copy|n|số báo cũ|I'm looking for a *back copy* of the magazine from 1998.|Số nhiều: back copies.
+archive|n|kho lưu trữ|You can search old articles in the paper's online *archive*.
+exclusive|n|tin độc quyền|The interview was an *exclusive*: no other paper had it.
+scoop|n|tin sốt dẻo giành được trước báo khác|The young reporter got the *scoop* of the year.
+run a story|phr|đăng, phát một tin|The editor decided not to *run a story* without proof.
+hit the headlines|phr|lên trang nhất, thành tin lớn|The scandal will *hit the headlines* tomorrow morning.
+break|v|(tin) được công bố lần đầu|The president resigned minutes before the news could *break*.|Break – broke – broken. The story broke last night.
+libel|n|tội phỉ báng bằng văn bản|The actor sued the newspaper for *libel*.|Sue somebody for libel.
+defamation of character|n|tội bôi nhọ danh dự|Calling him a thief on air led to a case of *defamation of character*.
+put a spin on|phr|diễn giải tin theo hướng có lợi|Politicians always try to *put a spin on* bad news.|Cũng nói: put a gloss on.
+muck-raking|n|việc moi móc chuyện bê bối|The magazine lives on *muck-raking* about film stars.
+occurrence|n|sự việc xảy ra|Traffic jams are a daily *occurrence* here.|Hai chữ c, hai chữ r.
+triumph|n|chiến thắng vang dội|The paper called the narrow win a *triumph*.
+media hype|n|sự thổi phồng của truyền thông|Despite all the *media hype*, the film was boring.|Media vốn là số nhiều: The media are …`};
+const W=[];for(const u in RAW)RAW[u].trim().split('\n').forEach(l=>{const[t,p,v,e,n]=l.split('|');W.push({u:+u,t,p,v,e,n,a:e.match(/\*(.+?)\*/)[1]})});
+const POS={n:'danh từ',v:'động từ',adj:'tính từ',adv:'trạng từ',phr:'cụm từ'};
+const SYN=[['exclusive','scoop'],['libel','defamation of character'],['stand out in the crowd','turn heads'],['leave others standing','put others in the shade','outshine'],['pamper yourself','indulge yourself'],['sumptuous','opulent'],['leaflet','flyer','pamphlet','booklet','brochure'],['rag','gutter press'],['track','monitor'],['browse','surf the web'],['break','hit the headlines'],['coverage','airtime','column inches'],['issue','edition'],['chat room','newsgroup'],['banner','billboard'],['cover','run a story'],['hack','track']];
+const COL=[['air','your views'],['issue','a statement'],['pressure','group'],['tap','useful sources'],['go','to press'],['hit','the headlines'],['state-of-','the-art'],['rock-bottom','prices'],['stand out','in the crowd'],['turn','heads'],['bargains','galore'],['the lap','of luxury'],['put rivals','in the shade'],['ergonomically','designed'],['medically','proven'],['parental','control'],['agony','aunt'],['classified','ads'],['column','inches'],['gutter','press'],['back','copies'],['sandwich','board'],['defamation','of character'],['sue a paper','for libel'],['meet','a deadline']];
+const MODES={flash:'Flashcard',quiz:'Trắc nghiệm',fill:'Điền từ',match:'Ghép cặp',list:'Danh sách'};
+
+const $=i=>document.getElementById(i),stage=$('stage');
+const shuf=a=>{a=[...a];for(let i=a.length;i-->1;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const bold=e=>e.replace(/\*(.+?)\*/,'<b>$1</b>'),gap=e=>e.replace(/\*(.+?)\*/,'<b>______</b>');
+const norm=s=>s.toLowerCase().replace(/[-‐–]/g,' ').replace(/\s+/g,' ').trim();
+let S={mode:'flash',unit:0,only:false},known=new Set(),R=null;
+try{const d=JSON.parse(localStorage.getItem('vocab-media')||'{}');known=new Set(d.known||[]);if(MODES[d.mode])S.mode=d.mode;if(U[d.unit])S.unit=d.unit;S.only=!!d.only}catch{}
+const save=()=>{try{localStorage.setItem('vocab-media',JSON.stringify({...S,known:[...known]}))}catch{}};
+const inUnit=()=>W.filter(w=>!S.unit||w.u===S.unit);
+const pool=()=>inUnit().filter(w=>!S.only||!known.has(w.t));
+const mark=(w,k)=>{k?known.add(w.t):known.delete(w.t);save();prog()};
+const prog=()=>{const p=inUnit();$('prog').textContent=`Đã thuộc ${p.filter(w=>known.has(w.t)).length}/${p.length} từ`};
+const say=t=>{try{speechSynthesis.cancel();const s=new SpeechSynthesisUtterance(t);s.lang='en-GB';s.rate=.9;speechSynthesis.speak(s)}catch{}};
+const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+
+function nav(){
+  $('modes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button data-m="${k}" aria-pressed="${k===S.mode}">${v}</button>`).join('');
+  $('units').innerHTML=[[0,'Tất cả'],...Object.entries(U)].map(([k,v])=>`<button data-u="${k}" aria-pressed="${+k===S.unit}">${v}</button>`).join('');
+  $('only').checked=S.only;prog();
+}
+function start(){
+  save();nav();const L=S.mode==='list';$('list').hidden=!L;$('play').hidden=L;
+  if(L)return list();
+  const p=pool();
+  if(!p.length&&!(S.mode==='match')){R=null;stage.innerHTML=`<div class="mid"><div class="big m">Bạn đã thuộc hết phần này</div><p>Bỏ chọn “Chỉ ôn từ chưa thuộc” để ôn lại, hoặc chuyển sang unit khác.</p></div>`;return}
+  if(S.mode==='flash'){R={q:shuf(p),i:0,back:false};flash()}
+  else if(S.mode==='match')match(R?.col);
+  else round(shuf(p).slice(0,10));
+}
+
+function flash(){
+  const w=R.q[R.i];
+  if(!w){stage.innerHTML=`<div class="mid"><div class="big m">Hết lượt</div><p>Bạn đã xem hết ${R.i} thẻ.</p><button class="pri" id="again">Ôn lượt mới</button></div>`;on('again',start);return}
+  stage.innerHTML=`<div class="meta"><span>${U[w.u]}, ${POS[w.p]}</span><span>${R.i+1}/${R.q.length}</span></div>
+  <div class="mid" id="card" style="cursor:pointer">${R.back?`<b>${w.t}</b><div class="big m">${w.v}</div><p class="ex" lang="en">${bold(w.e)}</p>${w.n?`<p class="note">${w.n}</p>`:''}`:`<div class="big" lang="en">${w.t}</div>`}</div>
+  <div class="acts"><button id="prev" ${R.i?'':'disabled'}>Trước</button><button id="say">Nghe</button><button id="flip">${R.back?'Xem từ':'Xem nghĩa'}</button><button id="bad">Chưa thuộc</button><button class="pri" id="good">Đã thuộc</button></div>`;
+  const flip=()=>{R.back=!R.back;flash();$('flip').focus({preventScroll:true})};
+  const go=k=>{mark(w,k);R.i++;R.back=false;flash()};
+  on('card',flip);on('flip',flip);on('say',()=>say(w.t));
+  on('prev',()=>{R.i--;R.back=false;flash()});on('good',()=>go(true));
+  on('bad',()=>{if(!R.q.slice(R.i+1).includes(w))R.q.push(w);go(false)});
+}
+
+function round(q){R={q,i:0,ok:0,bad:[]};ask()}
+function ask(){
+  const w=R.q[R.i];if(!w)return result();
+  S.mode==='quiz'?quiz(w):fill(w);
+}
+const head=()=>`<div class="meta"><span>Câu ${R.i+1}/${R.q.length}</span><span>Đúng ${R.ok}</span></div>`;
+function settle(w,ok){
+  if(ok)R.ok++;else{R.bad.push(w);mark(w,false)}
+  $('after').innerHTML=`<p class="ex" lang="en">${bold(w.e)}</p><p><b>${w.t}</b>: ${w.v}</p>${w.n?`<p class="note">${w.n}</p>`:''}<button class="pri" id="next">${R.i+1<R.q.length?'Câu tiếp':'Xem kết quả'}</button>`;
+  on('next',()=>{R.i++;ask()});$('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest'});
+}
+function quiz(w){
+  const toEn=Math.random()<.5,syn=SYN.filter(g=>g.includes(w.t)).flat();
+  const c=shuf(W.filter(x=>x!==w&&!syn.includes(x.t))),s=x=>(x.u===w.u)*1+(x.p===w.p)*2;
+  const o=shuf([w,...c.sort((a,b)=>s(b)-s(a)).slice(0,3)]);
+  stage.innerHTML=head()+`<div class="mid">${toEn?`<p>Từ nào có nghĩa là</p><div class="big m">${w.v}</div>`:`<p>Phần in đậm nghĩa là gì?</p><p class="ex" lang="en" style="font-size:22px">${bold(w.e)}</p>`}
+  <div class="opts">${o.map((x,i)=>`<button data-i="${i}">${toEn?x.t:x.v}</button>`).join('')}</div><div class="mid" id="after" style="padding:0" aria-live="polite"></div></div>`;
+  const b=[...stage.querySelectorAll('.opts button')];
+  b.forEach((e,i)=>e.onclick=()=>{b.forEach(x=>x.disabled=true);const ok=o[i]===w;b[o.indexOf(w)].classList.add('ok');b[o.indexOf(w)].append(ok?' (đúng)':' (đáp án)');if(!ok){e.classList.add('no');e.append(' (sai)')}settle(w,ok)});
+}
+function fill(w){
+  let h=1;const hint=()=>[...w.a].map((c,i)=>/[\s-]/.test(c)?(c===' '?'\u2003':c):i<h?c:'_').join(' ');
+  stage.innerHTML=head()+`<div class="mid"><p class="ex" lang="en" style="font-size:22px">${gap(w.e)}</p><p>${w.v}</p><p id="hint" style="font-weight:700"></p>
+  <form id="f"><input id="ans" aria-label="Từ còn thiếu" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ còn thiếu"><button class="pri">Kiểm tra</button><button type="button" id="more">Gợi ý</button></form>
+  <div class="say" id="res" aria-live="polite"></div><div class="mid" id="after" style="padding:0"></div></div>`;
+  $('hint').textContent=hint();on('more',()=>{h=Math.min(h+1,w.a.length);$('hint').textContent=hint();$('ans').focus()});
+  $('f').onsubmit=e=>{e.preventDefault();const v=norm($('ans').value);if(!v){$('res').textContent='Bạn chưa gõ gì. Thử gõ một từ, hoặc bấm Gợi ý.';return}
+    const ok=v===norm(w.a)||v===norm(w.t);$('ans').classList.add(ok?'ok':'no');$('ans').readOnly=true;$('f').querySelectorAll('button').forEach(b=>b.hidden=true);$('hint').hidden=true;
+    $('res').textContent=ok?'Đúng':`Chưa đúng. Đáp án: ${w.a}`;settle(w,ok)};
+  if(R.i)$('ans').focus({preventScroll:true});
+}
+function result(){
+  const b=R.bad,n=R.q.length;
+  stage.innerHTML=`<div class="mid"><div class="big">${R.ok}/${n}</div><p>${b.length?'Những từ cần xem lại:':'Bạn trả lời đúng tất cả.'}</p>${b.length?`<ul class="wrong">${b.map(w=>`<li><b>${w.t}</b>: ${w.v}</li>`).join('')}</ul>`:''}<div class="acts">${b.length?'<button id="redo">Làm lại câu sai</button>':''}<button class="pri" id="new">Lượt mới</button></div></div>`;
+  on('redo',()=>round(shuf(b)));on('new',start);
+}
+function match(col){
+  let pr;
+  if(col)pr=shuf(COL).slice(0,6);
+  else{const p=[];for(const w of shuf(pool().length>=6?pool():inUnit())){if(p.length<6&&!p.some(x=>SYN.some(g=>g.includes(x.t)&&g.includes(w.t))))p.push(w)}pr=p.map(w=>[w.t,w.v])}
+  R={col:!!col};let sel=null,done=0,miss=0;const L=shuf([0,1,2,3,4,5]),Q=shuf([0,1,2,3,4,5]);
+  stage.innerHTML=`<div class="acts" style="justify-content:start"><button id="mw" class="${col?'':'pri'}">Từ và nghĩa</button><button id="mc" class="${col?'pri':''}">Collocation (cả 4 unit)</button></div>
+  <div class="pairs"><div>${L.map(i=>`<button data-s="0" data-i="${i}" lang="en">${pr[i][0]}</button>`).join('')}</div><div>${Q.map(i=>`<button data-s="1" data-i="${i}">${pr[i][1]}</button>`).join('')}</div></div>
+  <div class="acts" style="align-items:center"><span class="say" id="res" aria-live="polite">Chọn một ô bên trái và một ô bên phải.</span><button id="new">Bộ mới</button></div>`;
+  on('mw',()=>match(false));on('mc',()=>match(true));on('new',()=>match(col));
+  stage.querySelectorAll('.pairs button').forEach(b=>b.onclick=()=>{
+    stage.querySelectorAll('.no').forEach(x=>x.classList.remove('no'));
+    if(!sel||sel.dataset.s===b.dataset.s){sel?.classList.remove('sel');sel=sel===b?null:b;sel?.classList.add('sel');return}
+    const a=sel;sel=null;a.classList.remove('sel');
+    if(a.dataset.i===b.dataset.i){[a,b].forEach(x=>{x.classList.add('ok');x.disabled=true});done++;$('res').textContent=done===6?`Xong, ${miss} lần ghép sai.`:`Đúng, còn ${6-done} cặp.`}
+    else{miss++;[a,b].forEach(x=>x.classList.add('no'));$('res').textContent='Chưa khớp, thử lại.'}
+  });
+}
+function list(){
+  const q=norm($('q').value),p=pool().filter(w=>!q||norm(w.t+' '+w.v+' '+w.e.replace(/\*/g,'')).includes(q));
+  $('rows').innerHTML=Object.keys(U).map(u=>{const r=p.filter(w=>w.u===+u);return r.length?`<h2>${U[u]}, ${r.length} từ</h2>`+r.map(w=>`<div class="w"><div><b lang="en">${w.t}</b><br><small>${POS[w.p]}</small></div><div><p><b style="font-size:16px">${w.v}</b></p><p lang="en">${bold(w.e)}</p>${w.n?`<p><small>${w.n}</small></p>`:''}</div><div class="acts"><button data-say="${W.indexOf(w)}" aria-label="Nghe ${w.t}">Nghe</button><button data-k="${W.indexOf(w)}" aria-pressed="${known.has(w.t)}">Đã thuộc</button></div></div>`).join(''):''}).join('')||'<p>Không tìm thấy từ nào. Thử từ khóa ngắn hơn hoặc chọn “Tất cả”.</p>';
+}
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(m){S.mode=m;R=null;start();$('modes').querySelector(`[data-m=${m}]`).focus()}};
+$('units').onclick=e=>{const u=e.target.dataset.u;if(u!=null){S.unit=+u;start();$('units').querySelector(`[data-u="${u}"]`).focus()}};
+$('only').onchange=e=>{S.only=e.target.checked;start()};
+$('q').oninput=list;
+$('rows').onclick=e=>{const d=e.target.dataset;if(d.say)say(W[d.say].t);if(d.k){const w=W[d.k],k=!known.has(w.t);mark(w,k);e.target.setAttribute('aria-pressed',k)}};
+addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(S.mode==='flash'){const k={ArrowLeft:'bad',ArrowRight:'good',ArrowUp:'flip',ArrowDown:'flip'}[e.key]||(e.key===' '&&!e.target.closest('button')?'flip':0);if(k&&$(k)){e.preventDefault();$(k).click()}}
+  if(S.mode==='quiz'&&/^[1-4]$/.test(e.key))stage.querySelectorAll('.opts button')[e.key-1]?.click();
+});
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S,q:$('q').value,r:R?.q&&{...R,q:R.q.map(w=>w.t),bad:R.bad?.map(w=>w.t)},a:$('ans')?.value||''}));
+const boot=d=>{
+  if(d?.S)S={...S,...d.S};if(d?.q)$('q').value=d.q;start();
+  if(d?.r&&R?.q){const f=a=>a.map(t=>W.find(w=>w.t===t)).filter(Boolean);R={...d.r,q:f(d.r.q)};if(d.r.bad)R.bad=f(d.r.bad);S.mode==='flash'?flash():ask();if($('ans'))$('ans').value=d.a}
+};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body></html>
