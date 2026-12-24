@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thẻ từ Health and Fitness</title>
+<meta name="claude:search" content="Thẻ từ vựng tiếng Anh chủ đề health and fitness: y tế, bệnh tật, thuốc, ăn uống, tập luyện, lối sống. Người học lật flashcard, làm trắc nghiệm, điền từ, ghép cặp và tra danh sách từ có nghĩa tiếng Việt. Giao diện là một thẻ lớn bên đường chạy, có đường nhịp tim. English health vocabulary flashcards, similar to Quizlet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Dela+Gothic+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#9fe8d0,#0d2f33);--ink:light-dark(#0b2a30,#e6fff5);--face:light-dark(#fff,#d9fbee);--frame:light-dark(#0b2a30,#06191c);--track:light-dark(#f2643d,#a8422a);--grass:light-dark(#3fbf8f,#1c6a55);--d:#0b2a30;--blue:#1f3fd0;--red:#c81f3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,.big{font-family:"Dela Gothic One","Be Vietnam Pro",sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer;border:2px solid currentColor;background:none;border-radius:6px;padding:8px 16px;font-weight:600}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1000px;margin:0 auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{padding-top:24px}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,42px)}
+#prog{font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.row button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#modes{gap:4px 22px}
+#modes button{border:0;border-bottom:4px solid transparent;border-radius:0;padding:6px 0;font-weight:700}
+#modes button[aria-pressed=true]{background:none;color:var(--ink);border-color:var(--ink)}
+@media(max-width:560px){.row{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px}.row button{flex:none}}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--ink)}
+</style>
+<header class="wrap">
+  <div class="top"><h1>Health &amp; Fitness</h1><div id="prog" aria-live="polite"></div></div>
+  <div class="row" id="modes" role="group" aria-label="Cách ôn"></div>
+  <div class="row" id="units" role="group" aria-label="Chọn chủ đề"></div>
+  <label class="chk"><input type="checkbox" id="only">Chỉ ôn từ chưa thuộc</label>
+</header>
+
+<style>
+main{flex:1;padding-top:24px;position:relative;z-index:1}
+.board{position:relative;background:var(--face);color:var(--d);border:3px solid var(--frame);border-radius:22px;box-shadow:10px 10px 0 var(--frame);min-height:400px;display:flex;flex-direction:column;padding:clamp(16px,3vw,32px)}
+.beat{display:block;width:100%;height:40px;flex:none;margin-bottom:8px}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:18px 0}
+.mid p{margin:0;max-width:62ch}
+.big{font-size:clamp(30px,6.5vw,58px);overflow-wrap:break-word;max-width:100%}
+.big.m{font-size:clamp(22px,3.6vw,32px)}
+.ex{font-size:18px}.note{font-size:15px;border-top:2px solid var(--d);padding-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pri{background:var(--d);color:#fff;border-color:var(--d)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.opts button{text-align:left;min-height:56px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}.acts button{flex:1 1 auto}}
+.ok{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important}
+.no{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+button:disabled{cursor:default}
+form{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:560px}
+form input{flex:1 1 220px;min-height:48px;border:2px solid var(--d);border-radius:6px;background:#fff;padding:8px 12px;font-size:18px}
+.say{font-weight:700;min-height:1.6em}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:16px 0}
+.pairs>div{display:grid;grid-auto-rows:1fr;gap:8px}
+.pairs button{padding:6px 10px;font-size:15px;line-height:1.35;text-align:left}
+.pairs button.sel{background:var(--d);color:#fff}
+.wrong{list-style:none;margin:0;padding:0;width:100%;max-width:620px;text-align:left}
+.wrong li{padding:8px 0;border-bottom:1px solid #23194255}
+</style>
+<main class="wrap" id="play">
+  <div class="board"><svg class="beat" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22H190l14-9 12 9h22l10 14 16-34 16 30 10-10h34q14-18 28 0H600" fill="none" stroke="var(--track)" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><div id="stage" style="flex:1;display:flex;flex-direction:column"></div></div>
+</main>
+
+<style>
+#list{flex:1;padding-block:18px 40px}
+#q{width:100%;min-height:48px;border:2px solid var(--ink);border-radius:6px;background:var(--face);color:var(--d);padding:8px 14px}
+#list h2{font-size:22px;margin:28px 0 4px}
+.w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) auto;gap:4px 18px;padding:12px 0;border-top:1px solid var(--ink)}
+.w b{font-size:18px}.w small{font-size:14px}.w p{margin:2px 0}
+.w button{padding:4px 10px;font-size:14px;align-self:start}
+.w button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){.w{grid-template-columns:minmax(0,1fr) auto}.w>div:nth-child(2){grid-column:1/-1;grid-row:2}}
+.city{display:block;width:100%;height:clamp(110px,16vw,190px);flex:none}
+</style>
+<section class="wrap" id="list" hidden>
+  <label for="q" style="font-weight:600">Tìm từ hoặc nghĩa</label>
+  <input id="q" type="search" autocomplete="off" placeholder="dizzy, chóng mặt…">
+  <div id="rows"></div>
+</section>
+<svg class="city" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path fill="var(--grass)" d="M0 180V80Q150 20 330 70T700 60T1200 55V180z"/>
+  <path fill="var(--track)" d="M0 180v-70q600-60 1200 0v70z"/>
+  <path fill="none" stroke="#fff" stroke-width="3" d="M0 132q600-60 1200 0M0 156q600-60 1200 0"/>
+  <g fill="none" stroke="var(--frame)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M872 55l-12 32 22 16-6 30M860 87l-18 24-28 2M872 60l-26 8-8 18M872 60l18 18 22-4"/></g>
+  <circle cx="885" cy="38" r="12" fill="var(--frame)"/>
+</svg>
+
+<script>
+{
+const U={1:'Chăm sóc y tế',2:'Ốm và hồi phục',3:'Thuốc và y khoa',4:'Ăn uống',5:'Tập luyện',6:'Lối sống'};
+// từ | loại | nghĩa | câu ví dụ (*chỗ trống*) | ghi chú
+const RAW={1:`primary care|n|chăm sóc sức khỏe ban đầu|Your family doctor is the first point of contact in *primary care*.
+secondary care|n|chăm sóc chuyên khoa (tuyến hai)|Patients who need a specialist move on to *secondary care*.
+physician|n|bác sĩ (nội khoa)|A *physician* examined him and ordered a blood test.
+locum|n|bác sĩ trực thay|Our usual doctor is on holiday, so we saw a *locum*.
+acute condition|n|bệnh cấp tính|Appendicitis is an *acute condition* that needs quick treatment.|Trái nghĩa: chronic condition.
+chronic condition|n|bệnh mãn tính|Diabetes is a *chronic condition* that people manage for life.
+refer|v|chuyển bệnh nhân (đến chuyên khoa)|My GP decided to *refer* me to a skin specialist.|Refer somebody to somebody.
+organ|n|cơ quan nội tạng|The liver is the largest *organ* inside the body.
+ophthalmologist|n|bác sĩ nhãn khoa (mắt)|An *ophthalmologist* checked the pressure in her eyes.
+cardiologist|n|bác sĩ tim mạch|The *cardiologist* listened carefully to his heart.
+psychiatrist|n|bác sĩ tâm thần|A *psychiatrist* can prescribe medicine for depression.
+dermatologist|n|bác sĩ da liễu|She saw a *dermatologist* about her acne.
+gynaecologist|n|bác sĩ phụ khoa|A *gynaecologist* specialises in women's reproductive health.
+obstetrician|n|bác sĩ sản khoa|The *obstetrician* looked after her throughout the pregnancy.
+paediatrician|n|bác sĩ nhi khoa|We took the baby to a *paediatrician*.
+anaesthetist|n|bác sĩ gây mê|The *anaesthetist* put him to sleep before the operation.
+complementary medicine|n|y học bổ trợ|Acupuncture is a common form of *complementary medicine*.|Cũng gọi alternative medicine. Viết complementary, không phải complimentary.
+acupuncturist|n|thầy châm cứu|The *acupuncturist* put fine needles into my shoulder.
+chiropractor|n|người nắn chỉnh cột sống|A *chiropractor* worked on the joints in his spine.
+homeopathic doctor|n|bác sĩ vi lượng đồng căn|A *homeopathic doctor* uses tiny amounts of natural substances.
+aromatherapist|n|chuyên viên trị liệu bằng tinh dầu|The *aromatherapist* massaged her with lavender oil.
+GP|n|bác sĩ đa khoa (gia đình)|If the cough continues, go and see your *GP*.|General practitioner.
+surgery|n|phòng khám của bác sĩ; phẫu thuật|The doctor's *surgery* opens at eight every morning.|Hai nghĩa: phòng khám (Anh-Anh) và phẫu thuật.
+clinic|n|phòng khám chuyên khoa|He attends a *clinic* for people with back pain.
+prescription|n|đơn thuốc|You can't buy antibiotics without a *prescription*.
+prescription charge|n|phí mua thuốc theo đơn|In England many adults pay a *prescription charge*.
+national insurance|n|bảo hiểm quốc gia (đóng từ lương)|*National insurance* is taken directly from your wages.
+insurance scheme|n|chương trình bảo hiểm|His company runs a private health *insurance scheme*.
+go private|phr|chọn dịch vụ y tế tư nhân|The waiting list was long, so she decided to *go private*.
+healthcare services|n|các dịch vụ chăm sóc sức khỏe|Villages often have poor access to *healthcare services*.`,2:`off-colour|adj|hơi mệt, không khỏe|You look a bit *off-colour* today.|Thân mật. Cũng viết feel off colour.
+out of sorts|phr|người khó chịu, không được khỏe|I've been feeling *out of sorts* all week.
+under the weather|phr|thấy mệt, hơi ốm|She stayed at home because she was feeling *under the weather*.
+poorly|adj|ốm, không khỏe|The little boy has been feeling *poorly* since Monday.
+fight off|phr|cố chống lại (bệnh)|I'm trying to *fight off* a cold before the exam.
+go down with|phr|mắc (bệnh nhẹ)|Half the class seems to *go down with* flu every winter.|Nói về bản thân thường dùng come down with.
+come down with|phr|bị, nhiễm (bệnh nhẹ)|I think I've *come down with* a dreadful cold.
+suffer from|phr|bị, chịu đựng (bệnh lâu dài)|Many children *suffer from* asthma.
+hay fever|n|dị ứng phấn hoa|My *hay fever* makes me sneeze all spring.
+allergy|n|dị ứng|He has an *allergy* to peanuts.|An allergy to something; be allergic to something.
+ache|n|cơn đau âm ỉ, kéo dài|After gardening I had a dull *ache* in my back.
+aches and pains|phr|đau nhức lặt vặt|Grandma is fine apart from the usual *aches and pains*.|Không nói pains and aches.
+cuts and bruises|phr|vết đứt và bầm tím (thương nhẹ)|He fell off his bike but only had a few *cuts and bruises*.|Không nói bruises and cuts.
+sting|v|đau rát, châm chích|The soap made my eyes *sting*.
+throb|v|đau giật theo nhịp|The music was so loud that my head began to *throb*.
+stiff neck|n|cứng cổ, vẹo cổ|I woke up with a *stiff neck*.
+twist your ankle|phr|trẹo, bong mắt cá|Be careful on those stairs or you might *twist your ankle*.
+dizzy|adj|chóng mặt|I stood up too fast and felt *dizzy*.
+feverish|adj|bị sốt, người hâm hấp|The baby was hot and *feverish* all night.
+shivery|adj|run vì ớn lạnh|I feel *shivery*, so I may have a temperature.
+sleepless night|n|đêm mất ngủ|The toothache gave me a *sleepless night*.
+nauseous|adj|buồn nôn|The smell of fuel makes me feel *nauseous*.
+tremble|v|run rẩy|His hands began to *tremble* and he had to sit down.
+bunged up|adj|nghẹt mũi|My nose is completely *bunged up*.|Thân mật; trang trọng hơn: blocked.
+splitting headache|n|đau đầu như búa bổ|I can't concentrate because I've got a *splitting headache*.
+pale as a ghost|phr|nhợt nhạt, xanh như tàu lá|Sit down, you look as *pale as a ghost*.
+get over|phr|khỏi bệnh, vượt qua|It took me two weeks to *get over* the virus.
+recover|v|hồi phục|She needed months to *recover* from the operation.
+on the mend|phr|đang hồi phục|He was very ill, but he is *on the mend* now.
+over the worst|phr|đã qua giai đoạn nặng nhất|The fever has gone, so she is *over the worst*.
+back on your feet|phr|khỏe lại hẳn|Rest well and you'll soon be *back on your feet*.
+fit as a fiddle|phr|khỏe như vâm|My grandfather is eighty and as *fit as a fiddle*.
+fighting fit|phr|rất sung sức, khỏe mạnh|After a week of rest I'm *fighting fit* again.
+the picture of health|phr|trông cực kỳ khỏe mạnh|Tanned and smiling, she looked *the picture of health*.
+a clean bill of health|phr|kết luận sức khỏe tốt|The doctor gave me *a clean bill of health*.`,3:`dose|n|liều thuốc|Never take a larger *dose* than the label says.
+exceed|v|vượt quá|Do not *exceed* the stated dose.
+duration|n|thời gian kéo dài|He cannot drive for the *duration* of the treatment.
+asthma|n|hen suyễn|Running in cold air can trigger her *asthma*.
+medical history|n|tiền sử bệnh|The nurse asked about my *medical history*.
+disorder|n|chứng rối loạn|Anorexia is a serious eating *disorder*.
+bowel|n|ruột|Fibre helps to keep your *bowel* healthy.
+stools|n|phân (thuật ngữ y khoa)|The doctor asked whether there was blood in his *stools*.
+stroke|n|đột quỵ|My uncle had a *stroke* and lost the use of one arm.
+side effect|n|tác dụng phụ|Sleepiness is a common *side effect* of this medicine.
+adverse reaction|n|phản ứng có hại|Stop the tablets if you have an *adverse reaction*.
+nausea|n|cảm giác buồn nôn|The drug may cause *nausea* and headaches.
+vomit|v|nôn, ói|If you *vomit* after taking it, call your doctor.
+disorientation|n|mất phương hướng, lú lẫn|A blow to the head can cause *disorientation*.
+symptom|n|triệu chứng; dấu hiệu|A sore throat is often the first *symptom*.|Nghĩa bóng: a symptom of a deeper problem.
+diagnose|v|chẩn đoán|It took doctors a year to *diagnose* her illness.|Danh từ: diagnosis.
+prognosis|n|tiên lượng; triển vọng|The *prognosis* is good if the disease is caught early.
+prescribe|v|kê đơn|The doctor may *prescribe* something for the pain.
+administer|v|cho dùng thuốc|Only a nurse may *administer* this injection.
+hospitalise|v|cho nhập viện|They had to *hospitalise* him with pneumonia.
+painkiller|n|thuốc giảm đau|I took a *painkiller* for my backache.|Trang trọng: analgesic.
+paracetamol|n|thuốc paracetamol|Two *paracetamol* tablets brought my temperature down.
+nasal spray|n|thuốc xịt mũi|A *nasal spray* helps when your nose is blocked.
+cough syrup|n|si-rô ho|The child hates the taste of *cough syrup*.
+injectable drug|n|thuốc tiêm|Insulin is an *injectable drug*.
+saline|n|nước muối sinh lý|Rinse the wound with *saline*.
+epidemic|n|dịch bệnh (trong một khu vực)|The city suffered a flu *epidemic* last winter.
+pandemic|n|đại dịch (toàn cầu)|Schools closed during the *pandemic*.
+contagious|adj|dễ lây|Chickenpox is highly *contagious*.
+fatal|adj|gây chết người|The disease can be *fatal* without treatment.|Gần nghĩa: deadly, lethal, life-threatening.
+ailing|adj|ốm yếu; đang khó khăn|The government tried to rescue the *ailing* industry.|Ẩn dụ y khoa.
+a rash of|phr|hàng loạt (việc xấu)|There has been *a rash of* burglaries in our area.|Nghĩa gốc: rash = phát ban.
+reach fever pitch|phr|lên đến đỉnh điểm|Excitement will *reach fever pitch* before the final.
+jaundiced view|n|cái nhìn hoài nghi, tiêu cực|He takes a *jaundiced view* of politicians' promises.|Nghĩa gốc: jaundice = vàng da.
+scarred by|phr|bị tổn thương lâu dài bởi|Many people were *scarred by* the war.
+finger on the pulse|phr|nắm bắt kịp thời tình hình|A good editor keeps her *finger on the pulse*.`,4:`artery|n|động mạch|An *artery* carries blood away from the heart.
+circulate|v|lưu thông, tuần hoàn|Exercise helps blood *circulate* around the body.
+impede|v|cản trở, làm chậm|Fatty deposits can *impede* the flow of blood.
+plaque|n|mảng bám (trong động mạch)|Fatty *plaque* builds up inside the blood vessels.
+clog|v|làm tắc nghẽn|Too much fat can *clog* your arteries.
+cholesterol|n|cholesterol (mỡ máu)|His doctor warned him about high *cholesterol*.
+heart attack|n|cơn đau tim|Smoking increases the risk of a *heart attack*.
+nutritious|adj|bổ dưỡng|Lentils are cheap and very *nutritious*.|Danh từ: nutrition.
+in moderation|phr|ở mức vừa phải|Eggs are fine if you eat them *in moderation*.
+pose a danger|phr|gây nguy hiểm|A little salt does not *pose a danger* to most people.
+fibre|n|chất xơ|Fruit and vegetables are rich in *fibre*.|Cách nói: high-fibre, fibre-rich.
+lentils|n|đậu lăng|She made a thick soup with *lentils*.
+oatmeal|n|bột yến mạch|He has a bowl of *oatmeal* for breakfast.
+wholemeal bread|n|bánh mì nguyên cám|Try *wholemeal bread* instead of white bread.
+home-cooked food|n|thức ăn nấu tại nhà|Nothing beats *home-cooked food* after a long trip.
+processed food|n|đồ ăn chế biến sẵn|Try to eat less *processed food*.|Gần nghĩa: packaged food, pre-prepared meals.
+balanced diet|n|chế độ ăn cân bằng|A *balanced diet* includes plenty of vegetables.
+diet plan|n|kế hoạch ăn uống|The nurse helped him draw up a *diet plan*.
+intake|n|lượng nạp vào|You should reduce your sugar *intake*.
+midnight snack|n|bữa ăn vặt khuya|Instant noodles are my usual *midnight snack*.
+cut down on|phr|giảm bớt|I'm trying to *cut down on* fizzy drinks.
+you are what you eat|phr|ăn gì thì người nấy|Remember that *you are what you eat*.`,5:`cardiovascular|adj|thuộc tim mạch|Swimming is excellent *cardiovascular* exercise.
+blood pressure|n|huyết áp|Regular walking can lower your *blood pressure*.
+diabetic|n|người bị tiểu đường|As a *diabetic*, he checks his blood sugar daily.
+insulin|n|insulin|The body uses *insulin* to control blood sugar.
+burn calories|phr|đốt calo|Cycling is a good way to *burn calories*.
+sporty|adj|ưa và giỏi thể thao|You don't need to be *sporty* to enjoy walking.
+metabolism|n|sự trao đổi chất|Exercise can speed up your *metabolism*.
+BMI|n|chỉ số khối cơ thể|The nurse calculated my *BMI* from my height and weight.|Body Mass Index.
+intent on|phr|quyết tâm|She is *intent on* running a marathon.
+brisk|adj|nhanh, mạnh mẽ|We went for a *brisk* walk after dinner.
+get into shape|phr|rèn để có vóc dáng khỏe đẹp|I joined a class to *get into shape*.|Gần nghĩa: get fit.
+stay in shape|phr|giữ dáng, giữ sức khỏe|He swims twice a week to *stay in shape*.|Gần nghĩa: keep fit, stay fit.
+work out|phr|tập thể dục, tập luyện|I *work out* three mornings a week.
+join a gym|phr|đăng ký tập gym|Many people *join a gym* in January.
+take up|phr|bắt đầu (môn mới, sở thích)|She decided to *take up* yoga.
+be into|phr|mê, thích|My brother seems to *be into* rock climbing.
+active|adj|năng động|Try to stay *active* as you get older.
+Pilates|n|môn Pilates|*Pilates* strengthens the muscles of the back.
+gain weight|phr|tăng cân|You may *gain weight* if you stop exercising.
+lose weight|phr|giảm cân|He wants to *lose weight* before summer.
+spare tyre|n|ngấn mỡ bụng|Sit-ups alone won't get rid of your *spare tyre*.
+posture|n|tư thế, dáng đứng ngồi|Sitting all day is bad for your *posture*.
+flexibility|n|độ dẻo dai|Stretching improves your *flexibility*.
+balance|n|khả năng giữ thăng bằng; sự cân bằng|Standing on one leg trains your *balance*.
+own goal|n|tự làm hại mình|Complaining to the press turned out to be an *own goal*.|Ẩn dụ từ bóng đá.
+move the goalposts|phr|thay đổi luật chơi giữa chừng|Just when we finish, they *move the goalposts*.
+level playing field|n|sân chơi công bằng|Small firms want a *level playing field*.
+in the running|phr|có cơ hội được chọn|She is still *in the running* for the job.
+neck and neck|phr|ngang tài ngang sức|The two candidates are *neck and neck*.|Ẩn dụ từ đua ngựa.
+skate around|phr|né tránh, nói vòng vo|Don't *skate around* the question.
+sail through|phr|vượt qua dễ dàng|He is likely to *sail through* his driving test.`,6:`health is wealth|phr|sức khỏe là vàng|My mother always says that *health is wealth*.
+mental health|n|sức khỏe tinh thần|Talking to friends is good for your *mental health*.
+physical health|n|sức khỏe thể chất|Sport benefits your *physical health*.
+unwind|v|thư giãn, xả stress|I listen to music to *unwind* after work.
+hectic|adj|bận rộn, căng thẳng|I need a quiet weekend after such a *hectic* week.
+caught up in|phr|bị cuốn vào, bận bịu với|I've been so *caught up in* work that I forgot lunch.
+stay up late|phr|thức khuya|Don't *stay up late* before an exam.
+sleep deprivation|n|sự thiếu ngủ|*Sleep deprivation* affects memory.
+degrade|v|làm xuống cấp, suy giảm|Years of pollution can *degrade* your health.|Nói sức khỏe mình kém đi, tự nhiên hơn là deteriorate.
+alleviate stress|phr|làm giảm căng thẳng|Deep breathing can *alleviate stress*.
+regulate your breathing|phr|điều hòa hơi thở|Swimming teaches you to *regulate your breathing*.
+take your mind off things|phr|giúp quên đi lo nghĩ|A long walk helps to *take your mind off things*.
+work-life balance|n|cân bằng công việc và cuộc sống|She changed jobs to get a better *work-life balance*.
+maintain|v|duy trì|It's hard to *maintain* a routine when you travel.
+achieve|v|đạt được|Set small goals that you can *achieve*.|Danh từ: achievement.
+adopt|v|bắt đầu theo (thói quen mới)|It's never too late to *adopt* a healthier lifestyle.
+monitor|v|theo dõi, kiểm soát|This watch lets you *monitor* your heart rate.
+pay attention to|phr|chú ý đến|You should *pay attention to* what your body tells you.
+be conscious of|phr|có ý thức về|People should *be conscious of* how much salt they eat.|Đi với of, không đi với about.
+take notice of|phr|để tâm đến|Few people *take notice of* health warnings.
+disseminate|v|phổ biến, truyền bá|The ministry uses television to *disseminate* health advice.
+public forum|n|diễn đàn công cộng|The issue was discussed at a *public forum*.
+propaganda|n|tuyên truyền (thường một chiều)|The posters were dismissed as government *propaganda*.|Mang sắc thái tiêu cực, không đồng nghĩa với media.
+intuitive|adj|theo trực giác|Many food choices are *intuitive* rather than planned.|Là tính từ.
+reasoning|n|lập luận, suy luận|Doctors use careful *reasoning* to reach a diagnosis.
+consecutive|adj|liên tiếp|I had a fever for three *consecutive* days.`};
+const W=[];for(const u in RAW)RAW[u].trim().split('\n').forEach(l=>{const[t,p,v,e,n]=l.split('|');W.push({u:+u,t,p,v,e,n,a:e.match(/\*(.+?)\*/)[1]})});
+const POS={n:'danh từ',v:'động từ',adj:'tính từ',adv:'trạng từ',phr:'cụm từ'};
+const SYN=[["off-colour", "out of sorts", "under the weather", "poorly"], ["go down with", "come down with", "suffer from"], ["on the mend", "over the worst", "back on your feet", "recover", "get over"], ["fit as a fiddle", "fighting fit", "the picture of health"], ["get into shape", "stay in shape", "work out"], ["nauseous", "nausea", "vomit"], ["side effect", "adverse reaction"], ["GP", "physician"], ["surgery", "clinic"], ["epidemic", "pandemic"], ["ache", "throb", "sting", "aches and pains"], ["pay attention to", "take notice of", "be conscious of"], ["unwind", "take your mind off things", "alleviate stress"], ["processed food", "home-cooked food"], ["balanced diet", "diet plan"], ["feverish", "shivery"], ["refer", "go private"], ["a clean bill of health", "the picture of health"]];
+const COL=[["primary", "care"], ["acute", "condition"], ["prescription", "charge"], ["go", "private"], ["complementary", "medicine"], ["twist", "your ankle"], ["splitting", "headache"], ["cuts", "and bruises"], ["fit as", "a fiddle"], ["fight off", "a cold"], ["adverse", "reaction"], ["medical", "history"], ["exceed", "the dose"], ["reach", "fever pitch"], ["clog", "the arteries"], ["eat", "in moderation"], ["burn", "calories"], ["brisk", "walking"], ["neck", "and neck"], ["move", "the goalposts"], ["level", "playing field"], ["alleviate", "stress"], ["stay up", "late"], ["sleep", "deprivation"], ["balanced", "diet"]];
+const MODES={flash:'Flashcard',quiz:'Trắc nghiệm',fill:'Điền từ',match:'Ghép cặp',list:'Danh sách'};
+
+const $=i=>document.getElementById(i),stage=$('stage');
+const shuf=a=>{a=[...a];for(let i=a.length;i-->1;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const bold=e=>e.replace(/\*(.+?)\*/,'<b>$1</b>'),gap=e=>e.replace(/\*(.+?)\*/,'<b>______</b>');
+const norm=s=>s.toLowerCase().replace(/[-‐–]/g,' ').replace(/\s+/g,' ').trim();
+let S={mode:'flash',unit:0,only:false},known=new Set(),R=null;
+try{const d=JSON.parse(localStorage.getItem('vocab-health')||'{}');known=new Set(d.known||[]);if(MODES[d.mode])S.mode=d.mode;if(U[d.unit])S.unit=d.unit;S.only=!!d.only}catch{}
+const save=()=>{try{localStorage.setItem('vocab-health',JSON.stringify({...S,known:[...known]}))}catch{}};
+const inUnit=()=>W.filter(w=>!S.unit||w.u===S.unit);
+const pool=()=>inUnit().filter(w=>!S.only||!known.has(w.t));
+const mark=(w,k)=>{k?known.add(w.t):known.delete(w.t);save();prog()};
+const prog=()=>{const p=inUnit();$('prog').textContent=`Đã thuộc ${p.filter(w=>known.has(w.t)).length}/${p.length} từ`};
+const say=t=>{try{speechSynthesis.cancel();const s=new SpeechSynthesisUtterance(t);s.lang='en-GB';s.rate=.9;speechSynthesis.speak(s)}catch{}};
+const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+
+function nav(){
+  $('modes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button data-m="${k}" aria-pressed="${k===S.mode}">${v}</button>`).join('');
+  $('units').innerHTML=[[0,'Tất cả'],...Object.entries(U)].map(([k,v])=>`<button data-u="${k}" aria-pressed="${+k===S.unit}">${v}</button>`).join('');
+  $('only').checked=S.only;prog();
+}
+function start(){
+  save();nav();const L=S.mode==='list';$('list').hidden=!L;$('play').hidden=L;
+  if(L)return list();
+  const p=pool();
+  if(!p.length&&!(S.mode==='match')){R=null;stage.innerHTML=`<div class="mid"><div class="big m">Bạn đã thuộc hết phần này</div><p>Bỏ chọn “Chỉ ôn từ chưa thuộc” để ôn lại, hoặc chuyển sang chủ đề khác.</p></div>`;return}
+  if(S.mode==='flash'){R={q:shuf(p),i:0,back:false};flash()}
+  else if(S.mode==='match')match(R?.col);
+  else round(shuf(p).slice(0,10));
+}
+
+function flash(){
+  const w=R.q[R.i];
+  if(!w){stage.innerHTML=`<div class="mid"><div class="big m">Hết lượt</div><p>Bạn đã xem hết ${R.i} thẻ.</p><button class="pri" id="again">Ôn lượt mới</button></div>`;on('again',start);return}
+  stage.innerHTML=`<div class="meta"><span>${U[w.u]}, ${POS[w.p]}</span><span>${R.i+1}/${R.q.length}</span></div>
+  <div class="mid" id="card" style="cursor:pointer">${R.back?`<b>${w.t}</b><div class="big m">${w.v}</div><p class="ex" lang="en">${bold(w.e)}</p>${w.n?`<p class="note">${w.n}</p>`:''}`:`<div class="big" lang="en">${w.t}</div>`}</div>
+  <div class="acts"><button id="prev" ${R.i?'':'disabled'}>Trước</button><button id="say">Nghe</button><button id="flip">${R.back?'Xem từ':'Xem nghĩa'}</button><button id="bad">Chưa thuộc</button><button class="pri" id="good">Đã thuộc</button></div>`;
+  const flip=()=>{R.back=!R.back;flash();$('flip').focus({preventScroll:true})};
+  const go=k=>{mark(w,k);R.i++;R.back=false;flash()};
+  on('card',flip);on('flip',flip);on('say',()=>say(w.t));
+  on('prev',()=>{R.i--;R.back=false;flash()});on('good',()=>go(true));
+  on('bad',()=>{if(!R.q.slice(R.i+1).includes(w))R.q.push(w);go(false)});
+}
+
+function round(q){R={q,i:0,ok:0,bad:[]};ask()}
+function ask(){
+  const w=R.q[R.i];if(!w)return result();
+  S.mode==='quiz'?quiz(w):fill(w);
+}
+const head=()=>`<div class="meta"><span>Câu ${R.i+1}/${R.q.length}</span><span>Đúng ${R.ok}</span></div>`;
+function settle(w,ok){
+  if(ok)R.ok++;else{R.bad.push(w);mark(w,false)}
+  $('after').innerHTML=`<p class="ex" lang="en">${bold(w.e)}</p><p><b>${w.t}</b>: ${w.v}</p>${w.n?`<p class="note">${w.n}</p>`:''}<button class="pri" id="next">${R.i+1<R.q.length?'Câu tiếp':'Xem kết quả'}</button>`;
+  on('next',()=>{R.i++;ask()});$('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest'});
+}
+function quiz(w){
+  const toEn=Math.random()<.5,syn=SYN.filter(g=>g.includes(w.t)).flat();
+  const c=shuf(W.filter(x=>x!==w&&!syn.includes(x.t))),s=x=>(x.u===w.u)*1+(x.p===w.p)*2;
+  const o=shuf([w,...c.sort((a,b)=>s(b)-s(a)).slice(0,3)]);
+  stage.innerHTML=head()+`<div class="mid">${toEn?`<p>Từ nào có nghĩa là</p><div class="big m">${w.v}</div>`:`<p>Phần in đậm nghĩa là gì?</p><p class="ex" lang="en" style="font-size:22px">${bold(w.e)}</p>`}
+  <div class="opts">${o.map((x,i)=>`<button data-i="${i}">${toEn?x.t:x.v}</button>`).join('')}</div><div class="mid" id="after" style="padding:0" aria-live="polite"></div></div>`;
+  const b=[...stage.querySelectorAll('.opts button')];
+  b.forEach((e,i)=>e.onclick=()=>{b.forEach(x=>x.disabled=true);const ok=o[i]===w;b[o.indexOf(w)].classList.add('ok');b[o.indexOf(w)].append(ok?' (đúng)':' (đáp án)');if(!ok){e.classList.add('no');e.append(' (sai)')}settle(w,ok)});
+}
+function fill(w){
+  let h=1;const hint=()=>[...w.a].map((c,i)=>/[\s-]/.test(c)?(c===' '?'\u2003':c):i<h?c:'_').join(' ');
+  stage.innerHTML=head()+`<div class="mid"><p class="ex" lang="en" style="font-size:22px">${gap(w.e)}</p><p>${w.v}</p><p id="hint" style="font-weight:700"></p>
+  <form id="f"><input id="ans" aria-label="Từ còn thiếu" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ còn thiếu"><button class="pri">Kiểm tra</button><button type="button" id="more">Gợi ý</button></form>
+  <div class="say" id="res" aria-live="polite"></div><div class="mid" id="after" style="padding:0"></div></div>`;
+  $('hint').textContent=hint();on('more',()=>{h=Math.min(h+1,w.a.length);$('hint').textContent=hint();$('ans').focus()});
+  $('f').onsubmit=e=>{e.preventDefault();const v=norm($('ans').value);if(!v){$('res').textContent='Bạn chưa gõ gì. Thử gõ một từ, hoặc bấm Gợi ý.';return}
+    const ok=v===norm(w.a)||v===norm(w.t);$('ans').classList.add(ok?'ok':'no');$('ans').readOnly=true;$('f').querySelectorAll('button').forEach(b=>b.hidden=true);$('hint').hidden=true;
+    $('res').textContent=ok?'Đúng':`Chưa đúng. Đáp án: ${w.a}`;settle(w,ok)};
+  if(R.i)$('ans').focus({preventScroll:true});
+}
+function result(){
+  const b=R.bad,n=R.q.length;
+  stage.innerHTML=`<div class="mid"><div class="big">${R.ok}/${n}</div><p>${b.length?'Những từ cần xem lại:':'Bạn trả lời đúng tất cả.'}</p>${b.length?`<ul class="wrong">${b.map(w=>`<li><b>${w.t}</b>: ${w.v}</li>`).join('')}</ul>`:''}<div class="acts">${b.length?'<button id="redo">Làm lại câu sai</button>':''}<button class="pri" id="new">Lượt mới</button></div></div>`;
+  on('redo',()=>round(shuf(b)));on('new',start);
+}
+function match(col){
+  let pr;
+  if(col)pr=shuf(COL).slice(0,6);
+  else{const p=[];for(const w of shuf(pool().length>=6?pool():inUnit())){if(p.length<6&&!p.some(x=>SYN.some(g=>g.includes(x.t)&&g.includes(w.t))))p.push(w)}pr=p.map(w=>[w.t,w.v])}
+  R={col:!!col};let sel=null,done=0,miss=0;const L=shuf([0,1,2,3,4,5]),Q=shuf([0,1,2,3,4,5]);
+  stage.innerHTML=`<div class="acts" style="justify-content:start"><button id="mw" class="${col?'':'pri'}">Từ và nghĩa</button><button id="mc" class="${col?'pri':''}">Collocation (mọi chủ đề)</button></div>
+  <div class="pairs"><div>${L.map(i=>`<button data-s="0" data-i="${i}" lang="en">${pr[i][0]}</button>`).join('')}</div><div>${Q.map(i=>`<button data-s="1" data-i="${i}">${pr[i][1]}</button>`).join('')}</div></div>
+  <div class="acts" style="align-items:center"><span class="say" id="res" aria-live="polite">Chọn một ô bên trái và một ô bên phải.</span><button id="new">Bộ mới</button></div>`;
+  on('mw',()=>match(false));on('mc',()=>match(true));on('new',()=>match(col));
+  stage.querySelectorAll('.pairs button').forEach(b=>b.onclick=()=>{
+    stage.querySelectorAll('.no').forEach(x=>x.classList.remove('no'));
+    if(!sel||sel.dataset.s===b.dataset.s){sel?.classList.remove('sel');sel=sel===b?null:b;sel?.classList.add('sel');return}
+    const a=sel;sel=null;a.classList.remove('sel');
+    if(a.dataset.i===b.dataset.i){[a,b].forEach(x=>{x.classList.add('ok');x.disabled=true});done++;$('res').textContent=done===6?`Xong, ${miss} lần ghép sai.`:`Đúng, còn ${6-done} cặp.`}
+    else{miss++;[a,b].forEach(x=>x.classList.add('no'));$('res').textContent='Chưa khớp, thử lại.'}
+  });
+}
+function list(){
+  const q=norm($('q').value),p=pool().filter(w=>!q||norm(w.t+' '+w.v+' '+w.e.replace(/\*/g,'')).includes(q));
+  $('rows').innerHTML=Object.keys(U).map(u=>{const r=p.filter(w=>w.u===+u);return r.length?`<h2>${U[u]}, ${r.length} từ</h2>`+r.map(w=>`<div class="w"><div><b lang="en">${w.t}</b><br><small>${POS[w.p]}</small></div><div><p><b style="font-size:16px">${w.v}</b></p><p lang="en">${bold(w.e)}</p>${w.n?`<p><small>${w.n}</small></p>`:''}</div><div class="acts"><button data-say="${W.indexOf(w)}" aria-label="Nghe ${w.t}">Nghe</button><button data-k="${W.indexOf(w)}" aria-pressed="${known.has(w.t)}">Đã thuộc</button></div></div>`).join(''):''}).join('')||'<p>Không tìm thấy từ nào. Thử từ khóa ngắn hơn hoặc chọn “Tất cả”.</p>';
+}
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(m){S.mode=m;R=null;start();$('modes').querySelector(`[data-m=${m}]`).focus()}};
+$('units').onclick=e=>{const u=e.target.dataset.u;if(u!=null){S.unit=+u;start();$('units').querySelector(`[data-u="${u}"]`).focus()}};
+$('only').onchange=e=>{S.only=e.target.checked;start()};
+$('q').oninput=list;
+$('rows').onclick=e=>{const d=e.target.dataset;if(d.say)say(W[d.say].t);if(d.k){const w=W[d.k],k=!known.has(w.t);mark(w,k);e.target.setAttribute('aria-pressed',k)}};
+addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(S.mode==='flash'){const k={ArrowLeft:'bad',ArrowRight:'good',ArrowUp:'flip',ArrowDown:'flip'}[e.key]||(e.key===' '&&!e.target.closest('button')?'flip':0);if(k&&$(k)){e.preventDefault();$(k).click()}}
+  if(S.mode==='quiz'&&/^[1-4]$/.test(e.key))stage.querySelectorAll('.opts button')[e.key-1]?.click();
+});
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S,q:$('q').value,r:R?.q&&{...R,q:R.q.map(w=>w.t),bad:R.bad?.map(w=>w.t)},a:$('ans')?.value||''}));
+const boot=d=>{
+  if(d?.S)S={...S,...d.S};if(d?.q)$('q').value=d.q;start();
+  if(d?.r&&R?.q){const f=a=>a.map(t=>W.find(w=>w.t===t)).filter(Boolean);R={...d.r,q:f(d.r.q)};if(d.r.bad)R.bad=f(d.r.bad);S.mode==='flash'?flash():ask();if($('ans'))$('ans').value=d.a}
+};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body></html>
